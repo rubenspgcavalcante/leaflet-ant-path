@@ -1,5 +1,6 @@
 const path = require("path");
 const loaders = require("./webpack/loaders");
+const ESLintPlugin = require("eslint-webpack-plugin");
 const envConfs = {
     development: require("./webpack/development"),
     production: require("./webpack/production")
@@ -12,14 +13,18 @@ let configuration = {
     output: {
         path: path.resolve("./dist"),
         filename: "[name].js",
-        library: "leaflet-ant-path",
-        libraryTarget: "umd"
+        library: {
+            name: "leaflet-ant-path",
+            type: "umd"
+        }
     },
     devServer: {
-        contentBase: "dev-env",
-        inline: true,
+        static: {
+            directory: path.resolve("./dev-env")
+        },
         hot: true
     },
+    plugins: [new ESLintPlugin({extensions: ["js"], emitWarning: true, failOnError: false})],
     module: {
       rules: loaders
     }

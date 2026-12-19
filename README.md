@@ -31,7 +31,7 @@ Or just [download](https://github.com/rubenspgcavalcante/leaflet-ant-path-bower/
 
 
 ## Requirements
-  - Leaflet >= 1
+  - Leaflet >=1, including 2.0.0 beta releases
     
 ## Browsers support
 
@@ -64,6 +64,8 @@ Currently tested support:
  - [L.polygon](https://leafletjs.com/reference-1.3.4.html#polygon)
  - [L.rectangle](https://leafletjs.com/reference-1.3.4.html#rectangle)
  - [L.circle](https://leafletjs.com/reference-1.3.4.html#circle)
+
+With Leaflet 2, import the vector class (such as `Polygon` or `Circle`) and pass that class as `use`. Leaflet 1 continues to use the factory functions shown below.
 
 ```javascript
 // Using a polygon
@@ -147,7 +149,7 @@ Initialise with the same options of a common [Polyline]((http://leafletjs.com/re
 | --------------------------- | ----------------------------------------- | ------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | latlngs                     | L.LatLng[] **or** Array\[number, number\] | \[ \[0, 10\], \[-20, 0\], ... \]      | A path (depends on vector used, default as in [polyline constructor](http://leafletjs.com/reference.html#polyline) )                                     |
 | options                     | Object                                    | {color: 'red', weight: 5, ...}        | Same as the vector choosen (default to [polyline](http://leafletjs.com/reference.html#polyline-options) ) plus the **extra** options bellow              |
-| options.use                 | Vector Layer factory                      | Vector to use (default to L.polyline) | The vector to enhance with the ant-path animation ([check the compatibilty](#update-using-more-vectors))                                                 |
+| options.use                 | Vector layer factory/class                | Vector to use (default to polyline)   | The vector to enhance with the ant-path animation ([check the compatibilty](#update-using-more-vectors)); Leaflet 2 uses layer classes such as `Polyline` |
 | options.paused              | boolean                                   | true/false                            | Starts with the animation paused (default: false)                                                                                                        |
 | options.reverse             | boolean                                   | true/false                            | Defines if the flow follows or not the path order                                                                                                        |
 | options.hardwareAccelerated | boolean                                   | true/false                            | Makes the animation run with hardware acceleration (default: false)                                                                                      |
