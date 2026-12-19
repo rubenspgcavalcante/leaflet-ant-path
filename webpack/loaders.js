@@ -1,14 +1,5 @@
 module.exports = [
     {
-        enforce: "pre",
-        test: /\.js$/,
-        exclude: /node_modules|~/,
-        loader: "eslint-loader",
-        options: {
-            emitWarning: true
-        }
-    },
-    {
         test: /\.js$/,
         exclude: /node_modules|~/,
         loader: "babel-loader"
@@ -16,12 +7,12 @@ module.exports = [
     {
         test: /\.css$/,
         exclude: "/node_modules/",
-        loaders: ["style-loader", "css-loader"]
+        use: ["style-loader", "css-loader"]
     },
     {
         test: /\.(scss|sass)$/,
         exclude: "/node_modules/",
-        loaders: [
+        use: [
             "style-loader",
             "css-loader",
             "sass-loader"

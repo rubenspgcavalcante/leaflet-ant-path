@@ -1,4 +1,6 @@
-import { FeatureGroup, polyline, svg, Util } from "leaflet";
+import * as L from "leaflet";
+
+const { FeatureGroup, Polyline, Util } = L;
 
 const Layers = { main: Symbol("main"), pulse: Symbol("pulse") };
 
@@ -19,11 +21,13 @@ export default class AntPath extends FeatureGroup {
   _hardwareAccClass = "hardware-acceleration";
 
   _defaultOptions = {
-    use: polyline,
+    use: L.version.startsWith("1.") ? L.polyline : Polyline,
     paused: false,
     reverse: false,
     hardwareAcceleration: false,
-    renderer: svg({pane: "overlayPane"}),
+    renderer: L.version.startsWith("1.")
+      ? L.svg({ pane: "overlayPane" })
+      : new L.SVG({ pane: "overlayPane" }),
     delay: 400,
     dashArray: [10, 20],
     weight: 5,
@@ -98,8 +102,12 @@ export default class AntPath extends FeatureGroup {
     const { pathOpts, pulseOpts } = this._processOptions();
     const { use } = this.options;
 
-    this.addLayer((this[Layers.main] = use(this._path, pathOpts)));
-    this.addLayer((this[Layers.pulse] = use(this._path, pulseOpts)));
+    const createLayer = L.version.startsWith("1.")
+      ? (path, options) => use(path, options)
+      : (path, options) => new use(path, options);
+
+    this.addLayer((this[Layers.main] = createLayer(this._path, pathOpts)));
+    this.addLayer((this[Layers.pulse] = createLayer(this._path, pulseOpts)));
   }
 
   _calculateAnimationSpeed() {

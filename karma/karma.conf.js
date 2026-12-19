@@ -1,11 +1,12 @@
 const { resolve } = require("path");
 const webpackLoaders = require("./../webpack/loaders.js");
+const ESLintPlugin = require("eslint-webpack-plugin");
 process.env.CHROME_BIN = require("puppeteer").executablePath();
 
 module.exports = function(config) {
   config.set({
     basePath: "../",
-    frameworks: ["jasmine"],
+    frameworks: ["jasmine", "webpack"],
     browsers: ["ChromeHeadless"],
     plugins: [
       "karma-webpack",
@@ -21,12 +22,8 @@ module.exports = function(config) {
     },
     webpack: {
       mode: "development",
-      entry: ["./webpack.tests.js"],
       devtool: "inline-source-map",
-      output: {
-        path: "dist/",
-        filename: "tests.js"
-      },
+      plugins: [new ESLintPlugin({extensions: ["js"], emitWarning: true, failOnError: false})],
       module: {
         rules: webpackLoaders.concat([
           {

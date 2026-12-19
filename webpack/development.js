@@ -1,5 +1,3 @@
-const webpack = require("webpack");
-
 module.exports = {
     entry: {
         "dev-env": [
@@ -7,6 +5,5 @@ module.exports = {
             require.resolve("core-js/es/reflect"),
             "./dev-env/index.js"]
     },
-    devtool: "source-map",
-    plugins: [new webpack.NoEmitOnErrorsPlugin(), new webpack.HotModuleReplacementPlugin()]
+    devtool: "source-map"
 };
