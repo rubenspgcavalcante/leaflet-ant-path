@@ -12,6 +12,7 @@ let configuration = {
     mode: NODE_ENV,
     output: {
         path: path.resolve("./dist"),
+        clean: NODE_ENV === "production",
         filename: "[name].js",
         library: {
             name: "leaflet-ant-path",
