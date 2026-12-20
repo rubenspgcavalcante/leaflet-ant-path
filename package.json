@@ -1,6 +1,7 @@
 {
   "name": "leaflet-ant-path",
   "version": "2.0.0",
+  "packageManager": "yarn@1.22.22",
   "description": "Creates a leaflet polyline with a 'ant-path' animated flux",
   "keywords": [
     "leaflet",
@@ -16,6 +17,7 @@
     "lint": "eslint \"{dev-env,src,jest,webpack}/**/*.ts\" \"*.config.ts\"",
     "test": "jest --runInBand",
     "test:watch": "jest --watch",
+    "codacy:diff": "codacy-analysis analyze . --diff origin/master --output-format text --fail-if-missing",
     "analyze": "NODE_ENV=production webpack --profile --json > .wbprofile.json && webpack-bundle-analyzer .wbprofile.json -m server",
     "format": "prettier --write \"{dev-env,src,jest,webpack}/**/*.ts\" \"*.config.ts\"",
     "start": "NODE_ENV=development webpack serve --mode development --host 0.0.0.0",

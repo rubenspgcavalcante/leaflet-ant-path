@@ -1,6 +1,6 @@
 # Leaflet Ant Path
 ![leaflet-ant-path logo](/assets/ant-path.png)  
-[![Build Status](https://api.travis-ci.com/rubenspgcavalcante/leaflet-ant-path.svg?branch=master)](https://app.travis-ci.com/github/rubenspgcavalcante/leaflet-ant-path)
+[![CI](https://github.com/rubenspgcavalcante/leaflet-ant-path/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/rubenspgcavalcante/leaflet-ant-path/actions/workflows/ci.yml)
 [![NPM Downloads](https://img.shields.io/npm/dt/leaflet-ant-path.svg)](https://www.npmjs.com/package/leaflet-ant-path)
 [![Codacy Badge](https://app.codacy.com/project/badge/Grade/93330b8ef49b409e86ccf3b4c98dd72f)](https://app.codacy.com/gh/rubenspgcavalcante/leaflet-ant-path/dashboard?utm_source=gh&utm_medium=referral&utm_content=&utm_campaign=Badge_grade)
 [![npm version](https://badge.fury.io/js/leaflet-ant-path.svg)](https://badge.fury.io/js/leaflet-ant-path)

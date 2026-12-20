@@ -1,8 +1,6 @@
 # Important checks
-- Before creating any pull requests, please open an issue explaining the situation
-- Be sure to follow the eslint rules
-- Be sure, **before opening the pull request**, to test the existent code and/or create tests if you made a new feature or
-changed an already existing one.
+- Follow the ESLint rules.
+- Before opening a pull request, run the tests and checks below. Add tests when changing existing behavior or adding a feature.
 
 ## Issues
 Should be in the format:
@@ -39,33 +37,48 @@ already solved issues. Be aware that your PR can be denied if you don't follow t
 
 # Developing
 
-## Development Environment (Sandbox Mode)
-**Be sure all the dev-dependencies are installed.**
-Just run the command:
-```
-npm start
+Install dependencies and start the demo server:
+
+```sh
+yarn install
+yarn start
 ```
 
-This will make the webpack compile the dev. env. and set up into a
-webserver with hot deployment into the localhost:8080. There you can make
-changes into the plugin and see in real time all your modifications running.
-Also, every modification will trigger the eslint, so always check your code style!
-
-You can modify and see live all the modifications changing the file:
-```
-dev-env/index.js
-```
-**Be sure not commit this file!**
+The demo runs at `http://localhost:8080`. Edit `dev-env/index.ts` to change the demo.
 
 ## Testing and Building
-After develop/fix a bug, before doing a **pull request**, run the test command:
-To run the build, before installing the npm and gulp dependencies, then run:
+
+Run these checks before opening a pull request:
+
 ```
-npm test
+yarn test
+yarn typecheck
+yarn lint
+yarn build
 ```
 
-If you just want to use the latest version directly from the source code just do:
+## Local Codacy Analysis
+
+Install Codacy's local analysis and Cloud CLIs once:
+
+```sh
+npm install --global @codacy/analysis-cli @codacy/codacy-cloud-cli
+codacy-analysis analyze . --install-dependencies
 ```
-npm run build
+
+Then check only the current branch's changes before pushing:
+
+```sh
+yarn codacy:diff
 ```
-All the files will be outputted in the *dist/* directory
+
+The local analysis CLI runs without a Codacy token. The Cloud CLI needs `codacy login` for remote repository and pull request data.
+
+## Build
+
+To build the latest version from source, run:
+
+```
+yarn build
+```
+Build files are written to the *dist/* directory.
