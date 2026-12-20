@@ -184,7 +184,7 @@ export default class Controls extends PureComponent {
               display={showColorPicker}
               property="color"
               option={options.color}
-              onChange={color => delayedChange({ color })}
+              onChange={color => this.props.updateOptions({ color })}
             />
           </div>
           <div className="column is-centered is-6">
@@ -195,7 +195,7 @@ export default class Controls extends PureComponent {
               option={options.pulseColor}
               align="right"
               onBlur={() => this.closeDropdown("pulseColor")}
-              onChange={pulseColor => delayedChange({ pulseColor })}
+              onChange={pulseColor => this.props.updateOptions({ pulseColor })}
             />
           </div>
         </div>

@@ -2,7 +2,14 @@ import React from 'react';
 import { ChromePicker } from 'react-color';
 
 export default ({ property, option, display, align = 'left', onClick, onBlur, onChange }) => (
-  <div className={`option-color-picker dropdown ${display ? 'is-active' : ''} is-${align}`} onBlur={onBlur} >
+  <div
+    className={`option-color-picker dropdown ${display ? 'is-active' : ''} is-${align}`}
+    onBlur={event => {
+      if (!event.currentTarget.contains(event.relatedTarget)) {
+        onBlur();
+      }
+    }}
+  >
     <div className="dropdown-trigger" >
       <label >
         <small ><b >{property}</b ></small >
