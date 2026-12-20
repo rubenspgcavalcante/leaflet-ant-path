@@ -6,7 +6,7 @@ const config: Config = {
   testEnvironment: "jsdom",
   testMatch: ["<rootDir>/src/__tests__/**/*.test.ts"],
   moduleNameMapper: {
-    "\\.(css|sass|scss)$": "<rootDir>/jest/styleMock.ts"
+    "\\.css$": "<rootDir>/jest/styleMock.ts"
   }
 };
 

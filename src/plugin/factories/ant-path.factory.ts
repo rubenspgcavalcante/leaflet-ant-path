@@ -1,9 +1,5 @@
-import * as L from "leaflet";
-import AntPath, {AntPathOptions} from "../components/ant-path.component";
+import AntPath, { AntPathInput, AntPathOptions } from "../components/ant-path.component";
 
-export default function antPath(
-  path: L.LatLngExpression[],
-  options?: AntPathOptions
-): AntPath {
+export default function antPath(path: AntPathInput, options?: AntPathOptions): AntPath {
   return Reflect.construct(AntPath, [path, options]) as AntPath;
 }

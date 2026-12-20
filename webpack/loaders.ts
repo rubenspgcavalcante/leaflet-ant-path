@@ -18,10 +18,6 @@ const loaders: RuleSetRule[] = [
     test: /\.css$/,
     use: ["style-loader", "css-loader"]
   },
-  {
-    test: /\.(scss|sass)$/,
-    use: ["style-loader", "css-loader", "sass-loader"]
-  },
   {test: /\.(woff2?|svg)$/, loader: "url-loader"},
   {test: /\.(ttf|eot|png|jpe?g)$/, loader: "file-loader"}
 ];

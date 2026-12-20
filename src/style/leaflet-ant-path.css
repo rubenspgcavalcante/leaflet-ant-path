@@ -1,0 +1,22 @@
+@keyframes leaflet-ant-path-animation {
+  from {
+    stroke-dashoffset: 100%;
+  }
+
+  to {
+    stroke-dashoffset: 0%;
+  }
+}
+
+.leaflet-ant-path {
+  fill: none;
+  animation: linear infinite leaflet-ant-path-animation;
+}
+
+.leaflet-ant-path-hardware-acceleration {
+  transform: translateZ(0);
+}
+
+.leaflet-ant-path-reverse {
+  animation-direction: reverse;
+}

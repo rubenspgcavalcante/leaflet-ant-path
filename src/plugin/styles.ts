@@ -1,1 +1,1 @@
-import "../style/leaflet-ant-path.sass";
+import "../style/leaflet-ant-path.css";
