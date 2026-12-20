@@ -12,13 +12,31 @@ export default defineConfig(({ command }) => ({
       name: "showcase-dev-entry",
       configureServer(server) {
         server.middlewares.use((request, response, next) => {
-          if (request.url === "/leaflet-ant-path" || request.url === "/leaflet-ant-path/") {
+          const requestUrl = request.url ?? "/";
+          const queryIndex = requestUrl.indexOf("?");
+          const pathname = queryIndex === -1 ? requestUrl : requestUrl.slice(0, queryIndex);
+          const query = queryIndex === -1 ? "" : requestUrl.slice(queryIndex);
+          const pagesBase = "/leaflet-ant-path";
+
+          if (pathname.startsWith(`${pagesBase}/assets/`)) {
+            request.url = `${pathname.slice(pagesBase.length)}${query}`;
+            next();
+            return;
+          }
+
+          if (pathname === pagesBase || pathname === `${pagesBase}/`) {
             response.writeHead(302, { Location: "/" });
             response.end();
             return;
           }
 
-          if (request.url === "/" || request.url === "/index.html") {
+          if (pathname.startsWith(`${pagesBase}/`)) {
+            response.writeHead(302, { Location: `${pathname.slice(pagesBase.length)}${query}` });
+            response.end();
+            return;
+          }
+
+          if (pathname === "/" || pathname === "/index.html") {
             request.url = "/app.html";
           }
           next();
