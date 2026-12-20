@@ -1,0 +1,9 @@
+*~
+.DS_Store
+*.log
+.idea/
+node_modules/
+coverage/
+coverage-report/
+karma/
+webpack.tests.js.map

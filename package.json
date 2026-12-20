@@ -10,9 +10,17 @@
     "animation"
   ],
   "main": "dist/leaflet-ant-path.js",
+  "module": "dist/leaflet-ant-path.esm.mjs",
   "types": "dist/types/plugin/main.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/types/plugin/main.d.ts",
+      "import": "./dist/leaflet-ant-path.esm.mjs",
+      "require": "./dist/leaflet-ant-path.js"
+    }
+  },
   "scripts": {
-    "build": "NODE_ENV=production webpack --mode production --profile --progress && tsc --emitDeclarationOnly",
+    "build": "node -e \"require('fs').rmSync('dist', { recursive: true, force: true })\" && NODE_ENV=production webpack --mode production --profile --progress && tsc --emitDeclarationOnly",
     "typecheck": "tsc -p tsconfig.typecheck.json",
     "lint": "eslint \"{dev-env,src,jest,webpack}/**/*.ts\" \"*.config.ts\"",
     "test": "jest --runInBand",
@@ -50,7 +58,6 @@
     "@typescript-eslint/parser": "^8.0.0",
     "babel-jest": "^30.2.0",
     "babel-loader": "^9.2.1",
-    "core-js": "^3.3.3",
     "css-loader": "^7.1.2",
     "eslint": "^8.57.1",
     "eslint-webpack-plugin": "^4.2.0",

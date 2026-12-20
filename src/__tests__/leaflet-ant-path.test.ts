@@ -1,4 +1,4 @@
-import L from "leaflet";
+import * as L from "leaflet";
 import { beforeEach, describe, expect, it, jest } from "@jest/globals";
 import { AntPath, antPath as antPathFactory } from "../plugin/main";
 

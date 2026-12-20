@@ -44,7 +44,8 @@ yarn install
 yarn start
 ```
 
-The demo runs at `http://localhost:8080`. Edit `dev-env/index.ts` to change the demo.
+The development harness runs at `http://localhost:8080`; its entry point is `dev-env/index.ts`.
+The public showcase is the separate React app in `docs/`, migrated from the former `gh-pages` branch. GitHub Pages should publish the `master` branch's `/docs` folder.
 
 ## Testing and Building
 

@@ -12,13 +12,11 @@ if (nodeEnv !== "development" && nodeEnv !== "production") {
   throw new Error("Set NODE_ENV to development or production before running webpack.");
 }
 
-const environment = nodeEnv === "development" ? development : production;
-
-const configuration: Configuration = {
+const commonConfiguration: Configuration = {
   mode: nodeEnv,
   output: {
     path: path.resolve("./dist"),
-    clean: nodeEnv === "production",
+    clean: false,
     filename: "[name].js",
     globalObject: "this",
     library: {
@@ -36,8 +34,17 @@ const configuration: Configuration = {
   module: {rules: loaders},
   resolve: {
     extensions: [".ts", ".js", ".json"]
-  },
-  ...environment
+  }
 };
+
+const configuration: Configuration | Configuration[] =
+  nodeEnv === "development"
+    ? {...commonConfiguration, ...development}
+    : production.map(environment => ({
+        ...commonConfiguration,
+        ...environment,
+        output: {...commonConfiguration.output, ...environment.output},
+        experiments: {...commonConfiguration.experiments, ...environment.experiments}
+      }));
 
 export default configuration;
