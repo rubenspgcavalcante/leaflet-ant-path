@@ -3,11 +3,15 @@ import CodeSnippet from 'modules/ui/components/stateless/CodeSnippet';
 
 export default function CodeDemo({ options }) {
   const [activeTab, setActiveTab] = useState('esm');
+  const [language, setLanguage] = useState('typescript');
   const tabs = [
     { id: 'esm', label: 'Leaflet 2 ESM', snippet: 'es6' },
     { id: 'react', label: 'React Leaflet', snippet: 'reactExample' }
   ];
   const activeSnippet = tabs.find(tab => tab.id === activeTab)?.snippet ?? 'es6';
+  const codeLanguage = activeTab === 'react'
+    ? (language === 'typescript' ? 'tsx' : 'jsx')
+    : language;
   const activateTab = index => {
     const nextTab = tabs[(index + tabs.length) % tabs.length];
     setActiveTab(nextTab.id);
@@ -53,7 +57,20 @@ export default function CodeDemo({ options }) {
         id="usage-example-panel"
         role="tabpanel"
       >
-        <CodeSnippet id={activeSnippet} params={options} />
+        <div className="field is-grouped is-justify-content-flex-end mb-2">
+          <label className="label is-small mr-2" htmlFor="usage-example-language">Language</label>
+          <div className="select is-small">
+            <select
+              id="usage-example-language"
+              onChange={event => setLanguage(event.target.value)}
+              value={language}
+            >
+              <option value="typescript">TypeScript</option>
+              <option value="javascript">JavaScript</option>
+            </select>
+          </div>
+        </div>
+        <CodeSnippet id={activeSnippet} params={options} language={codeLanguage} />
       </div>
     </div>
   );
