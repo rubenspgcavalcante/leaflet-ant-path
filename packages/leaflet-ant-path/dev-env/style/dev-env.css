@@ -1,0 +1,15 @@
+.top-nav {
+  padding: 1rem 3rem;
+  background: blue;
+  color: white;
+  font-size: 1.25rem;
+}
+
+.brand-logo.title {
+  text-decoration: none;
+}
+
+.map-container {
+  height: 20rem;
+  width: 100%;
+}

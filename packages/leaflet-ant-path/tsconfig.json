@@ -4,6 +4,10 @@
     "lib": ["ES2022", "DOM", "DOM.Iterable"],
     "module": "ESNext",
     "moduleResolution": "bundler",
+    "baseUrl": ".",
+    "paths": {
+      "leaflet": ["../../node_modules/@types/leaflet/index.d.ts"]
+    },
     "strict": true,
     "forceConsistentCasingInFileNames": true,
     "esModuleInterop": true,

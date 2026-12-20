@@ -6,7 +6,6 @@ import MyMap from "./components/my-map";
 import Logger from "./components/logger";
 import pathData from "./sample-path.json";
 
-import "materialize-css/dist/css/materialize.min.css";
 import "leaflet/dist/leaflet.css";
 import "./style/dev-env.css";
 

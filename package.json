@@ -1,49 +1,20 @@
 {
-  "name": "leaflet-ant-path",
-  "version": "2.1.0",
+  "name": "leaflet-ant-path-monorepo",
+  "private": true,
   "packageManager": "yarn@1.22.22",
-  "description": "Creates a leaflet polyline with a 'ant-path' animated flux",
-  "keywords": [
-    "leaflet",
-    "plugin",
-    "polyline",
-    "animation"
-  ],
-  "main": "dist/leaflet-ant-path.js",
-  "module": "dist/leaflet-ant-path.esm.mjs",
-  "types": "dist/types/plugin/main.d.ts",
-  "exports": {
-    ".": {
-      "types": "./dist/types/plugin/main.d.ts",
-      "import": "./dist/leaflet-ant-path.esm.mjs",
-      "require": "./dist/leaflet-ant-path.js"
-    }
+  "workspaces": ["packages/*", "docs"],
+  "resolutions": {
+    "websocket-driver": "^0.8.3",
+    "uuid": "^11.1.1"
   },
   "scripts": {
-    "build": "node -e \"require('fs').rmSync('dist', { recursive: true, force: true })\" && NODE_ENV=production webpack --mode production --profile --progress && tsc --emitDeclarationOnly",
-    "typecheck": "tsc -p tsconfig.typecheck.json",
-    "lint": "eslint \"{dev-env,src,jest,webpack}/**/*.ts\" \"*.config.ts\"",
-    "test": "jest --runInBand",
-    "test:watch": "jest --watch",
-    "codacy:diff": "codacy-analysis analyze . --diff origin/master --output-format text --fail-if-missing",
-    "analyze": "NODE_ENV=production webpack --profile --json > .wbprofile.json && webpack-bundle-analyzer .wbprofile.json -m server",
-    "format": "prettier --write \"{dev-env,src,jest,webpack}/**/*.ts\" \"*.config.ts\"",
-    "start": "NODE_ENV=development webpack serve --mode development --host 0.0.0.0",
-    "prepublishOnly": "yarn run typecheck && yarn run build"
-  },
-  "author": "Rubens Pinheiro Gonçalves Cavalcante <rubenspgcavalcante@gmail.com>",
-  "license": "MIT",
-  "readme": "README.md",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/rubenspgcavalcante/leaflet-ant-path"
-  },
-  "homepage": "http://rubenspgcavalcante.github.io/leaflet-ant-path",
-  "bugs": {
-    "url": "https://github.com/rubenspgcavalcante/leaflet-ant-path/issues"
-  },
-  "peerDependencies": {
-    "leaflet": ">=1 || ^2.0.0-beta.1"
+    "build": "yarn workspace leaflet-ant-path build && yarn workspace react-leaflet-ant-path build && yarn workspace leaflet-ant-path-showcase build:site",
+    "test": "yarn workspace leaflet-ant-path test && yarn workspace react-leaflet-ant-path test",
+    "typecheck": "yarn workspace leaflet-ant-path typecheck && yarn workspace leaflet-ant-path build && yarn workspace react-leaflet-ant-path typecheck",
+    "lint": "yarn workspace leaflet-ant-path lint && yarn workspace react-leaflet-ant-path lint",
+    "dev": "yarn workspace leaflet-ant-path-showcase dev",
+    "dev:lib": "yarn workspace leaflet-ant-path start",
+    "build:site": "yarn workspace leaflet-ant-path build && yarn workspace react-leaflet-ant-path build && yarn workspace leaflet-ant-path-showcase build:site"
   },
   "devDependencies": {
     "@babel/core": "^7.26.0",
@@ -52,30 +23,18 @@
     "@babel/preset-env": "^7.6.3",
     "@babel/preset-typescript": "^7.27.1",
     "@babel/runtime": "^7.6.3",
-    "@types/leaflet": "^1.9.23",
+    "@types/jest": "^30.0.0",
     "@types/node": "^26.0.0",
     "@typescript-eslint/eslint-plugin": "^8.0.0",
     "@typescript-eslint/parser": "^8.0.0",
     "babel-jest": "^30.2.0",
-    "babel-loader": "^9.2.1",
-    "css-loader": "^7.1.2",
     "eslint": "^8.57.1",
-    "eslint-webpack-plugin": "^4.2.0",
-    "file-loader": "^6.2.0",
     "jest": "^30.2.0",
     "jest-environment-jsdom": "^30.2.0",
-    "leaflet": "1.5.1",
-    "materialize-css": "^1.0.0",
-    "prettier": "^1.18.2",
-    "regenerator-runtime": "^0.13.3",
-    "style-loader": "^4.0.0",
-    "ts-loader": "^9.5.2",
-    "ts-node": "^10.9.2",
-    "typescript": "^5.9.0",
-    "url-loader": "^4.1.1",
-    "webpack": "^5.114.1",
-    "webpack-bundle-analyzer": "^4.10.2",
-    "webpack-cli": "^5.1.4",
-    "webpack-dev-server": "^5.2.7"
+    "leaflet": "2.0.0-beta.5",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-leaflet": "6.0.0-beta.1",
+    "typescript": "^5.9.0"
   }
 }

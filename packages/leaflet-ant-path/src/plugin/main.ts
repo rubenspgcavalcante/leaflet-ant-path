@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-namespace */
 import * as L from "leaflet";
-import AntPathClass, {AntPathOptions} from "./components/ant-path.component";
+import AntPathClass from "./components/ant-path.component";
+import type {AntPathInput, AntPathOptions} from "./components/ant-path.component";
 import antPathFactory from "./factories/ant-path.factory";
 
 declare module "leaflet" {
@@ -23,5 +24,5 @@ if (leafletV1Polyline) {
 }
 
 export {AntPathClass as AntPath, antPathFactory as antPath};
-export type {AntPathOptions};
+export type {AntPathInput, AntPathOptions};
 export default {AntPath: AntPathClass, antPath: antPathFactory};
