@@ -1,0 +1,53 @@
+{
+  "name": "leaflet-ant-path",
+  "version": "2.2.0",
+  "description": "Creates a Leaflet polyline with an animated ant path flux",
+  "keywords": ["leaflet", "plugin", "polyline", "animation"],
+  "main": "dist/leaflet-ant-path.js",
+  "module": "dist/leaflet-ant-path.esm.mjs",
+  "types": "dist/types/plugin/main.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/types/plugin/main.d.ts",
+      "import": "./dist/leaflet-ant-path.esm.mjs",
+      "require": "./dist/leaflet-ant-path.js"
+    }
+  },
+  "files": ["dist", "README.md", "LICENSE"],
+  "scripts": {
+    "build": "node -e \"require('fs').rmSync('dist', { recursive: true, force: true })\" && NODE_ENV=production webpack --mode production --profile --progress && tsc --emitDeclarationOnly",
+    "typecheck": "tsc -p tsconfig.typecheck.json",
+    "lint": "eslint \"{dev-env,src,jest,webpack}/**/*.ts\" \"*.config.ts\"",
+    "test": "jest --config jest.config.ts --runInBand",
+    "test:watch": "jest --config jest.config.ts --watch",
+    "start": "NODE_ENV=development webpack serve --mode development --host 0.0.0.0",
+    "analyze": "NODE_ENV=production webpack --profile --json > .wbprofile.json && webpack-bundle-analyzer .wbprofile.json -m server",
+    "prepublishOnly": "yarn run typecheck && yarn run build"
+  },
+  "author": "Rubens Pinheiro Gonçalves Cavalcante <rubenspgcavalcante@gmail.com>",
+  "license": "MIT",
+  "repository": {"type": "git", "url": "https://github.com/rubenspgcavalcante/leaflet-ant-path.git", "directory": "packages/leaflet-ant-path"},
+  "homepage": "https://rubenspgcavalcante.github.io/leaflet-ant-path",
+  "bugs": {"url": "https://github.com/rubenspgcavalcante/leaflet-ant-path/issues"},
+  "peerDependencies": {"leaflet": ">=1 || ^2.0.0-beta.1"},
+  "devDependencies": {
+    "@types/leaflet": "^1.9.23",
+    "babel-loader": "^9.2.1",
+    "css-loader": "^7.1.2",
+    "eslint-webpack-plugin": "^4.2.0",
+    "file-loader": "^6.2.0",
+    "leaflet": "2.0.0-beta.5",
+    "leaflet-v1": "npm:leaflet@1.5.1",
+    "materialize-css": "^1.0.0",
+    "prettier": "^1.18.2",
+    "regenerator-runtime": "^0.13.3",
+    "style-loader": "^4.0.0",
+    "ts-loader": "^9.5.2",
+    "ts-node": "^10.9.2",
+    "url-loader": "^4.1.1",
+    "webpack": "^5.114.1",
+    "webpack-bundle-analyzer": "^4.10.2",
+    "webpack-cli": "^5.1.4",
+    "webpack-dev-server": "^5.2.7"
+  }
+}

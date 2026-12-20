@@ -1,0 +1,39 @@
+{
+  "name": "react-leaflet-ant-path",
+  "version": "2.0.0",
+  "description": "React Leaflet component for leaflet-ant-path",
+  "keywords": ["leaflet", "react", "react-leaflet", "plugin", "animation"],
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {".": {"types": "./dist/index.d.ts", "import": "./dist/index.js"}},
+  "files": ["dist", "README.md", "LICENSE"],
+  "scripts": {
+    "build": "node -e \"require('fs').rmSync('dist', { recursive: true, force: true })\" && tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint \"src/**/*.ts\"",
+    "test": "jest --config jest.config.cjs --runInBand",
+    "prepublishOnly": "yarn workspace leaflet-ant-path build && yarn run typecheck && yarn run build"
+  },
+  "author": "Rubens Pinheiro Gonçalves Cavalcante <rubenspgcavalcante@gmail.com>",
+  "license": "MIT",
+  "repository": {"type": "git", "url": "https://github.com/rubenspgcavalcante/leaflet-ant-path.git", "directory": "packages/react-leaflet-ant-path"},
+  "homepage": "https://rubenspgcavalcante.github.io/leaflet-ant-path#react",
+  "bugs": {"url": "https://github.com/rubenspgcavalcante/leaflet-ant-path/issues"},
+  "peerDependencies": {
+    "leaflet": ">=1.9.4 || ^2.0.0-beta.1",
+    "leaflet-ant-path": "^2.2.0",
+    "react": ">=19.0.0",
+    "react-leaflet": "^5.0.0 || ^6.0.0-beta.1"
+  },
+  "devDependencies": {
+    "@types/leaflet": "^1.9.23",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "leaflet": "2.0.0-beta.5",
+    "leaflet-ant-path": "^2.2.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-leaflet": "6.0.0-beta.1"
+  }
+}

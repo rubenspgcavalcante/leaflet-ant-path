@@ -2,12 +2,27 @@ import DocSection from './DocSection';
 import CodeBlock from './CodeBlock';
 
 export default function SetupSection({ id, title, variant }) {
+  if (variant === 'react') {
+    return (
+      <DocSection id={id} title={title}>
+        <p>Install the React Leaflet adapter alongside Leaflet Ant Path:</p>
+        <CodeBlock id="reactInstalling" language="shell" />
+        <p>Render the adapter inside a React Leaflet map container:</p>
+        <CodeBlock id="reactUsing" language="jsx" />
+        <p>
+          The adapter supports React Leaflet 5 with Leaflet 1.9, and React Leaflet 6 with Leaflet 2.
+          The underlying package provides the Leaflet layer and animation options.
+        </p>
+      </DocSection>
+    );
+  }
+
   return (
     <DocSection id={id} title={title}>
       {variant === 'installing' ? (
         <>
           <p>
-            Install Leaflet 2 and React Leaflet with npm, then add Leaflet Ant Path:
+            Install Leaflet 2 and Leaflet Ant Path with npm. React users can add the adapter shown below:
           </p>
           <CodeBlock id="installing" language="shell" />
         </>

@@ -1,0 +1,90 @@
+name: Publish npm workspace
+
+on:
+  push:
+    tags:
+      - "leaflet-ant-path@v*"
+      - "react-leaflet-ant-path@v*"
+  workflow_dispatch:
+    inputs:
+      package:
+        description: Workspace to publish from the selected version tag
+        required: true
+        type: choice
+        options:
+          - leaflet-ant-path
+          - react-leaflet-ant-path
+
+permissions:
+  contents: read
+
+jobs:
+  publish-leaflet-ant-path:
+    if: (github.event_name == 'push' && startsWith(github.ref_name, 'leaflet-ant-path@v')) || (github.event_name == 'workflow_dispatch' && inputs.package == 'leaflet-ant-path')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Update npm for Trusted Publishing
+        run: npm install --global npm@latest
+      - name: Set up Yarn
+        run: |
+          corepack enable
+          corepack prepare yarn@1.22.22 --activate
+      - name: Install workspaces
+        run: yarn install --frozen-lockfile --non-interactive
+      - name: Verify release tag
+        run: |
+          tag_version="${GITHUB_REF_NAME#leaflet-ant-path@v}"
+          package_version="$(node -p 'require("./packages/leaflet-ant-path/package.json").version')"
+          test "$tag_version" = "$package_version"
+      - name: Test, lint, and typecheck
+        run: |
+          yarn workspace leaflet-ant-path test
+          yarn workspace leaflet-ant-path lint
+          yarn workspace leaflet-ant-path typecheck
+      - name: Publish leaflet-ant-path
+        working-directory: packages/leaflet-ant-path
+        run: npm publish --tag latest
+
+  publish-react-leaflet-ant-path:
+    if: (github.event_name == 'push' && startsWith(github.ref_name, 'react-leaflet-ant-path@v')) || (github.event_name == 'workflow_dispatch' && inputs.package == 'react-leaflet-ant-path')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Update npm for Trusted Publishing
+        run: npm install --global npm@latest
+      - name: Set up Yarn
+        run: |
+          corepack enable
+          corepack prepare yarn@1.22.22 --activate
+      - name: Install workspaces
+        run: yarn install --frozen-lockfile --non-interactive
+      - name: Verify release tag
+        run: |
+          tag_version="${GITHUB_REF_NAME#react-leaflet-ant-path@v}"
+          package_version="$(node -p 'require("./packages/react-leaflet-ant-path/package.json").version')"
+          test "$tag_version" = "$package_version"
+      - name: Build leaflet-ant-path types
+        run: yarn workspace leaflet-ant-path build
+      - name: Test, lint, and typecheck
+        run: |
+          yarn workspace react-leaflet-ant-path test
+          yarn workspace react-leaflet-ant-path lint
+          yarn workspace react-leaflet-ant-path typecheck
+      - name: Publish react-leaflet-ant-path
+        working-directory: packages/react-leaflet-ant-path
+        run: npm publish --tag latest
