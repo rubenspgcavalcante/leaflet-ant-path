@@ -1,6 +1,6 @@
 import React, { PureComponent } from 'react';
 
-import Map from 'modules/ui/components/Map';
+import MapView from 'modules/ui/components/Map';
 import AntPathLayer from 'modules/ui/components/AntPathLayer';
 import Card from 'modules/ui/components/stateless/Card';
 import { DRIVING, TRANSIT } from "../utils/constants";
@@ -42,11 +42,11 @@ export default class FasterOption extends PureComponent {
     return (
       <Card title="Defining the faster route: car vs. public transport" >
         {latLngs ?
-          <Map latLngBounds={latLngs} >
+          <MapView latLngBounds={latLngs} >
             {routeEntries.map(([routeName, positions]) =>
               <AntPathLayer key={routeName} positions={positions} options={pathsOpts.get(routeName)} />
             )}
-          </Map > :
+          </MapView > :
           null}
         <div className="trip-type is-pulled-right" >
           <small style={{ color: colors.get(DRIVING) }} >

@@ -6,6 +6,13 @@ import OptionSlider from "./stateless/OptionSlider";
 import OptionColorPicker from "./stateless/OptionColorPicker";
 import * as vectors from "../../../utils/vectors.constant";
 
+const vectorLabels = {
+  [vectors.POLYLINE]: "Polyline",
+  [vectors.POLYGON]: "Polygon",
+  [vectors.RECTANGLE]: "Rectangle",
+  [vectors.CIRCLE]: "Circle"
+};
+
 const ToggleOptions = ({ options, onChange }) => (
   <div className="field">
     <div className="control is-inline">
@@ -107,7 +114,7 @@ export default class Controls extends PureComponent {
               >
                 {Object.values(vectors).map(vector => (
                   <option key={vector} value={vector}>
-                    L.{vector}
+                    {vectorLabels[vector]}
                   </option>
                 ))}
               </select>
