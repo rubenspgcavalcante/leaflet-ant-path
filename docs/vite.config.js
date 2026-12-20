@@ -3,8 +3,10 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
 const appDirectory = fileURLToPath(new URL("./app", import.meta.url));
+const docsDirectory = fileURLToPath(new URL(".", import.meta.url));
 
 export default defineConfig(({ command }) => ({
+  root: command === "serve" ? appDirectory : docsDirectory,
   base: command === "build" ? "/leaflet-ant-path/" : "/",
   plugins: [
     react(),
@@ -18,26 +20,11 @@ export default defineConfig(({ command }) => ({
           const query = queryIndex === -1 ? "" : requestUrl.slice(queryIndex);
           const pagesBase = "/leaflet-ant-path";
 
-          if (pathname.startsWith(`${pagesBase}/assets/`)) {
-            request.url = `${pathname.slice(pagesBase.length)}${query}`;
-            next();
-            return;
-          }
-
-          if (pathname === pagesBase || pathname === `${pagesBase}/`) {
-            response.writeHead(302, { Location: "/" });
+          if (pathname === pagesBase || pathname.startsWith(`${pagesBase}/`)) {
+            const destination = pathname.slice(pagesBase.length) || "/";
+            response.writeHead(302, { Location: `${destination}${query}` });
             response.end();
             return;
-          }
-
-          if (pathname.startsWith(`${pagesBase}/`)) {
-            response.writeHead(302, { Location: `${pathname.slice(pagesBase.length)}${query}` });
-            response.end();
-            return;
-          }
-
-          if (pathname === "/" || pathname === "/index.html") {
-            request.url = "/app.html";
           }
           next();
         });
