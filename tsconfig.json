@@ -1,10 +1,11 @@
 {
   "compilerOptions": {
-    "target": "ES5",
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
     "module": "ESNext",
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
     "strict": true,
-    "downlevelIteration": true,
+    "forceConsistentCasingInFileNames": true,
     "esModuleInterop": true,
     "skipLibCheck": true,
     "declaration": true,
@@ -13,7 +14,7 @@
     "rootDir": "src"
   },
   "ts-node": {
-    "compilerOptions": {"module": "CommonJS"}
+    "compilerOptions": {"module": "CommonJS", "moduleResolution": "node"}
   },
   "include": ["src/plugin/**/*.ts"],
   "exclude": ["src/plugin/styles.ts", "src/specs", "src/__tests__"]

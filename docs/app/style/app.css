@@ -1,0 +1,61 @@
+.leaflet-container {
+  height: 400px;
+  width: 100%;
+}
+
+.box {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+}
+
+header .hero-body {
+  padding: 0 1.5rem 3rem;
+}
+
+.option-color-picker .button {
+  width: 100px;
+}
+
+.field .control.is-inline {
+  margin-right: 1rem;
+}
+
+.trip-type .icon {
+  margin-left: 1rem;
+}
+
+.bar-loader {
+  height: 4px;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  background-color: rgb(74 74 74);
+}
+
+.bar-loader.is-active::before {
+  display: block;
+  position: absolute;
+  content: "";
+  left: -200px;
+  width: 200px;
+  height: 4px;
+  background-color: rgb(0 209 178);
+  animation: bar-loading 2s linear infinite;
+}
+
+@keyframes bar-loading {
+  0% {
+    left: -200px;
+    width: 30%;
+  }
+  50% { width: 30%; }
+  70% { width: 70%; }
+  80% { left: 50%; }
+  95% { left: 120%; }
+  100% { left: 100%; }
+}
+
+@media screen and (width <= 768px) {
+  .leaflet-container { height: 200px; }
+}

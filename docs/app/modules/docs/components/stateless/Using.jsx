@@ -1,0 +1,76 @@
+import React from "react";
+import DocSection from "./DocSection";
+import CodeBlock from "./CodeBlock";
+import Table from "modules/ui/components/stateless/Table";
+import Info from "./Info";
+
+const table = {
+  header: ["name", "returns", "description"],
+  rows: [
+    ["pause()", "boolean", "Stops the animation"],
+    ["resume()", "boolean", "Resume the animation"],
+    [
+      "reverse()",
+      <span>
+        <b>this</b> instance
+      </span>,
+      "Revert the animation"
+    ],
+    [
+      "map(callback)",
+      "new AntPath or extended class",
+      "Iterates over the latlngs"
+    ]
+  ]
+};
+
+export default ({ title, id }) => (
+  <DocSection id={id} title={title}>
+    <p>
+      The Ant Path layer, both constructor and factory, can receive the same
+      options of a common{" "}
+      <a
+        href="http://leafletjs.com/reference-1.2.0.html#polyline"
+        target="blank"
+      >
+        Polyline{" "}
+        <span className="icon is-small">
+          <i className="fa fa-external-link" />
+        </span>{" "}
+      </a>
+      (or vector given on <b>option.use</b>), plus the following options:
+    </p>
+    <CodeBlock id="withOptions">
+      <Info>The above options are the default ones</Info>
+    </CodeBlock>
+    <p>
+      <b>Supported Vectors</b>
+    </p>
+    <p>With the <b>option.use</b>, you can use different built-in Leaflet 2 vector classes on AntPath:</p>
+    <ul>
+      {[
+        [
+          "https://leafletjs.com/reference-2.0.0-beta.5.html#polyline",
+          "Polyline",
+          " *default"
+        ],
+        ["https://leafletjs.com/reference-2.0.0-beta.5.html#polygon", "Polygon"],
+        ["https://leafletjs.com/reference-2.0.0-beta.5.html#rectangle", "Rectangle"],
+        ["https://leafletjs.com/reference-2.0.0-beta.5.html#circle", "Circle"]
+      ].map(([link, title, info], idx) => (
+        <li key={idx}>
+          <a href={link} target="blank" rel="nofollow">
+            {title}
+          </a>
+          {info ? <small className="has-text-grey">{info}</small> : null}
+        </li>
+      ))}
+    </ul>
+    <Info>Remember to give the proper path format to each one!</Info>
+    <hr />
+    <p>
+      <b>Methods</b>
+    </p>
+    <Table {...table} />
+  </DocSection>
+);

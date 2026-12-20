@@ -17,8 +17,9 @@ declare module "leaflet" {
 if (L.Polyline) {
   L.Polyline.AntPath = AntPathClass;
 }
-if (L.polyline) {
-  L.polyline.antPath = antPathFactory;
+const leafletV1Polyline = Reflect.get(L, "polyline") as typeof L.polyline | undefined;
+if (leafletV1Polyline) {
+  leafletV1Polyline.antPath = antPathFactory;
 }
 
 export {AntPathClass as AntPath, antPathFactory as antPath};
