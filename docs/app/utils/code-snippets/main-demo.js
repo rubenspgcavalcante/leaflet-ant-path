@@ -25,3 +25,28 @@ new TileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
 path.addTo(map);
 map.fitBounds(path.getBounds());`;
 };
+
+export const reactExample = ({ use, ...options }) => {
+  const vectorClass = vectorClasses.get(use) ?? "Polyline";
+  return `import { MapContainer, TileLayer } from "react-leaflet";
+import { ${vectorClass} } from "leaflet";
+import { AntPath } from "react-leaflet-ant-path";
+import route from "./route.json";
+
+export default function RouteMap() {
+  return (
+    <MapContainer center={route[0]} zoom={13}>
+      <TileLayer
+        url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+        attribution="&copy; OpenStreetMap contributors"
+      />
+      <AntPath
+        positions={route}
+        options={{
+          use: ${vectorClass},${formatOptions(options)}
+        }}
+      />
+    </MapContainer>
+  );
+}`;
+};
