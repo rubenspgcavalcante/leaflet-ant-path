@@ -2,14 +2,15 @@ import React, { Children, cloneElement } from 'react';
 import { getRoute } from "../utils/app";
 
 export default ({ appRoutes, children }) => {
-  if (Array.isArray(children)) {
-    throw { msg: 'Please provide only one child for AppRouteProvider' };
+  if (React.Children.count(children) !== 1) {
+    throw new Error("AppRoutesProvider requires exactly one child.");
   }
-  const Child = Children.map(children, (child) => cloneElement(child, { appRoutes, getRoute }));
+  const child = Children.only(children);
+  const childWithRoutes = cloneElement(child, { appRoutes, getRoute });
 
   return (
     <div className="routes-provider" >
-      {Child}
+      {childWithRoutes}
     </div >
   );
 }

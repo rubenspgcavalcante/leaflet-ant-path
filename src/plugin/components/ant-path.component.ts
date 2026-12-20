@@ -44,12 +44,23 @@ function isLatLngExpression(value: unknown): value is L.LatLngExpression {
   return typeof value === "object" && value !== null && "lat" in value && "lng" in value;
 }
 
+function createLatLng(expression: L.LatLngExpression): L.LatLng {
+  if (expression instanceof L.LatLng) {
+    return expression;
+  }
+  if (Array.isArray(expression)) {
+    return new L.LatLng(expression[0], expression[1], expression[2]);
+  }
+  const {lat, lng, alt} = expression as L.LatLngLiteral;
+  return new L.LatLng(lat, lng, alt);
+}
+
 function mapAntPathInput(
   input: AntPathInput,
   mapper: (position: L.LatLngExpression) => L.LatLngExpression
 ): AntPathInput {
   if (input instanceof L.LatLngBounds) {
-    return L.latLngBounds(mapper(input.getSouthWest()), mapper(input.getNorthEast()));
+    return new L.LatLngBounds(mapper(input.getSouthWest()), mapper(input.getNorthEast()));
   }
   if (isLatLngExpression(input)) {
     return mapper(input);
@@ -63,7 +74,7 @@ function mapAntPathInput(
 
 function cloneAntPathInput(input: AntPathInput): AntPathInput {
   if (input instanceof L.LatLngBounds) {
-    return L.latLngBounds(input.getSouthWest(), input.getNorthEast());
+    return new L.LatLngBounds(input.getSouthWest(), input.getNorthEast());
   }
   if (isLatLngExpression(input)) {
     return input;
@@ -399,7 +410,7 @@ export default class AntPath extends L.FeatureGroup {
     }
     const flatPath = current as L.LatLng[];
     const nextPath = [...flatPath];
-    const removed = nextPath.splice(index, deleteCount, ...latlngs.map(value => L.latLng(value)));
+    const removed = nextPath.splice(index, deleteCount, ...latlngs.map(createLatLng));
     this._vectorInput = nextPath;
     this[MAIN_LAYER].setLatLngs(nextPath);
     this[PULSE_LAYER].setLatLngs(nextPath);

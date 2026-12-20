@@ -3,6 +3,7 @@
 *.log
 .idea/
 node_modules/
+build/
 coverage/
 coverage-report/
 karma/

@@ -6,6 +6,29 @@ import OptionSlider from "./stateless/OptionSlider";
 import OptionColorPicker from "./stateless/OptionColorPicker";
 import * as vectors from "../../../utils/vectors.constant";
 
+const ToggleOptions = ({ options, onChange }) => (
+  <div className="field">
+    <div className="control is-inline">
+      <label className="checkbox">
+        <input type="checkbox" checked={options.paused} onChange={ev => onChange({ paused: ev.target.checked })} />
+        <small><b>paused</b></small>
+      </label>
+    </div>
+    <div className="control is-inline">
+      <label className="checkbox">
+        <input type="checkbox" checked={options.reverse} onChange={ev => onChange({ reverse: ev.target.checked })} />
+        <small><b>reverse</b></small>
+      </label>
+    </div>
+    <div className="control is-inline">
+      <label className="checkbox">
+        <input type="checkbox" checked={options.hardwareAcceleration} onChange={ev => onChange({ hardwareAcceleration: ev.target.checked })} />
+        <small><b>hardwareAcceleration</b></small>
+      </label>
+    </div>
+  </div>
+);
+
 export default class Controls extends PureComponent {
   static propTypes = {
     updateOptions: func.isRequired,
@@ -65,22 +88,7 @@ export default class Controls extends PureComponent {
           <span>reset</span>
         </a>
         <hr />
-        <div className="field">
-          {["paused", "reverse", "hardwareAccelerated"].map(opt => (
-            <div className="control is-inline" key={opt}>
-              <label className="checkbox">
-                <input
-                  type="checkbox"
-                  checked={options[opt]}
-                  onChange={ev => delayedChange({ [opt]: ev.target.checked })}
-                />
-                <small>
-                  <b> {opt}</b>
-                </small>
-              </label>
-            </div>
-          ))}
-        </div>
+        <ToggleOptions options={options} onChange={delayedChange} />
         <div className="field">
           <div className="control has-icons-left">
             <div className="select is-rounded">

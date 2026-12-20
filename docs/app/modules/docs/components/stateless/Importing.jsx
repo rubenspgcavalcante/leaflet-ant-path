@@ -4,24 +4,21 @@ import CodeSnippet from 'modules/ui/components/stateless/CodeSnippet';
 
 export default ({ title, id }) => (
   <DocSection id={id} title={title} >
-    <p >If you're using <b >ES5</b > the AntPath will be inserted on the L global var</p >
+    <p >Use named ES module imports with Leaflet 2:</p >
     <div className="highlight" >
       <CodeSnippet id="withConstructor" />
     </div >
-    <p >You can use also, instead of the constructor, the factory:</p >
+    <p >The package also exports a factory function:</p >
     <div className="highlight" >
       <CodeSnippet id="withFactory" />
     </div >
 
     <hr />
 
-    <p >But in the case you're using <b >ES6</b >, you can just import like this:</p >
+    <p >Import either API from the package:</p >
     <div className="highlight" >
       <CodeSnippet id="importing" />
     </div >
-    <p >Or in the case you're using <b >browserify</b >, you can require like this:</p >
-    <div className="highlight" >
-      <CodeSnippet id="requiring" />
-    </div >
+    <p>Leaflet 2 is ESM-only. Leaflet 1 integrations may also use the package's UMD build.</p>
   </DocSection >
 );

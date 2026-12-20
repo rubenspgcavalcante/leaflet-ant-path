@@ -1,9 +1,18 @@
 import { LOAD_ROUTE, ROUTE_LOADED, LOAD_VECTOR, VECTOR_LOADED } from "./index";
 
-import { Observable, of, concat } from "rxjs";
-import { filter, map, mergeMap } from "rxjs/operators";
+import { concat, from, of } from "rxjs";
+import { catchError, filter, map, mergeMap } from "rxjs/operators";
 import routeDecoder from "../../../utils/routeDecoder";
 import { loading } from "./loading";
+
+const vectorLoaders = new Map(Object.entries(import.meta.glob("../../../utils/simple-vectors/*.json")));
+const routeLoaders = new Map(Object.entries(import.meta.glob("../../../utils/paths/*.json")));
+
+const loadJson = (loaders, directory, name) => {
+  const path = `../../../utils/${directory}/${name}.json`;
+  const loader = loaders.get(path);
+  return loader ? loader() : Promise.reject(new Error(`Unknown demo data: ${name}`));
+};
 
 export const loadRoute = routeName => ({
   type: LOAD_ROUTE,
@@ -31,14 +40,10 @@ export const loadVectorEpic = action$ =>
     mergeMap(name =>
       concat(
         of(loading(true)),
-        Observable.create(observer => {
-          import(/* webpackMode: "lazy" */ `utils/simple-vectors/${name}.json`).then(
-            mod => {
-              observer.next(vectorLoaded(name, mod.default));
-              observer.next(loading(false));
-            }
-          );
-        })
+        from(loadJson(vectorLoaders, "simple-vectors", name)).pipe(
+          mergeMap(mod => of(vectorLoaded(name, mod.default), loading(false))),
+          catchError(() => of(loading(false)))
+        )
       )
     )
   );
@@ -50,14 +55,10 @@ export const loadRouteEpic = action$ =>
     mergeMap(name =>
       concat(
         of(loading(true)),
-        Observable.create(observer => {
-          import(/* webpackMode: "lazy" */ `utils/paths/${name}.json`).then(
-            path => {
-              observer.next(routeLoaded(name, routeDecoder(path)));
-              observer.next(loading(false));
-            }
-          );
-        })
+        from(loadJson(routeLoaders, "paths", name)).pipe(
+          mergeMap(path => of(routeLoaded(name, routeDecoder(path)), loading(false))),
+          catchError(() => of(loading(false)))
+        )
       )
     )
   );

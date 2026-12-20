@@ -47,22 +47,17 @@ export default ({ title, id }) => (
     <p>
       <b>Supported Vectors</b>
     </p>
-    <p>With the <b>option.use</b>, you can use diferent types of vectors on AntPath:</p>
+    <p>With the <b>option.use</b>, you can use different built-in Leaflet 2 vector classes on AntPath:</p>
     <ul>
       {[
         [
-          "https://leafletjs.com/reference-1.3.4.html#polyline",
-          "L.polyline",
+          "https://leafletjs.com/reference-2.0.0-beta.5.html#polyline",
+          "Polyline",
           " *default"
         ],
-        ["https://leafletjs.com/reference-1.3.4.html#polygon", "L.polygon"],
-        ["https://leafletjs.com/reference-1.3.4.html#rectangle", "L.rectangle"],
-        ["https://leafletjs.com/reference-1.3.4.html#circle", "L.circle"],
-        [
-          "https://github.com/elfalem/Leaflet.curve",
-          "L.curve",
-          " *external lib"
-        ]
+        ["https://leafletjs.com/reference-2.0.0-beta.5.html#polygon", "Polygon"],
+        ["https://leafletjs.com/reference-2.0.0-beta.5.html#rectangle", "Rectangle"],
+        ["https://leafletjs.com/reference-2.0.0-beta.5.html#circle", "Circle"]
       ].map(([link, title, info], idx) => (
         <li key={idx}>
           <a href={link} target="blank" rel="nofollow">

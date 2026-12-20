@@ -1,5 +1,3 @@
 export const UPDATE_OPTIONS = 'UPDATE_OPTIONS';
 
-export const CHANGE_SNIPPET = 'CHANGE_SNIPPET';
-
 export const RESET_OPTIONS = 'RESET_OPTIONS';

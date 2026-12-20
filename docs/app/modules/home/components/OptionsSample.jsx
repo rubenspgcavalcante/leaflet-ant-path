@@ -1,9 +1,8 @@
 import React, { PureComponent } from "react";
-import AntPath from "react-leaflet-ant-path";
-import L from "leaflet";
-import "@elfalem/leaflet-curve";
+import { Circle, Polygon, Polyline, Rectangle } from "leaflet";
 
 import Map from "modules/ui/components/Map";
+import AntPathLayer from "modules/ui/components/AntPathLayer";
 import { AppRoutesProvider } from "modules/core/index";
 import Controls from "./Controls";
 import CodeDemo from "./stateless/CodeDemo";
@@ -15,17 +14,22 @@ const bounds = [
   { lat: -3.809803653916078, lng: -38.60689613762902 }
 ];
 
+const vectorClasses = {
+  circle: Circle,
+  polygon: Polygon,
+  polyline: Polyline,
+  rectangle: Rectangle
+};
+
 export default class OptionsSample extends PureComponent {
-  componentWillMount() {
+  componentDidMount() {
     this.props.loadVector(POLYLINE);
   }
 
   render() {
     const {
       vectors,
-      snippetType,
       options,
-      changeSnippet,
       updateOptions,
       loadVector,
       resetOptions
@@ -40,10 +44,10 @@ export default class OptionsSample extends PureComponent {
             <div className="box">
               {latLngs ? (
                 <Map latLngBounds={bounds}>
-                  <AntPath
+                  <AntPathLayer
                     key={options.use}
                     positions={latLngs}
-                    options={{ ...options, use: L[options.use] }}
+                    options={{ ...options, use: vectorClasses[options.use] }}
                   />
                 </Map>
               ) : null}
@@ -81,11 +85,7 @@ export default class OptionsSample extends PureComponent {
                 <i className="fa fa-info-circle" /> Check the above example
                 code:
               </h1>
-              <CodeDemo
-                type={snippetType}
-                options={options}
-                onClick={type => changeSnippet(type)}
-              />
+              <CodeDemo options={options} />
             </div>
           </div>
         </div>

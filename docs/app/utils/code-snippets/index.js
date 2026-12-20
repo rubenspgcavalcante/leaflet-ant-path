@@ -1,12 +1,10 @@
-import { browserify, es5, es6 } from './main-demo';
+import { es6 } from './main-demo';
 import { importing, including, installing, requiring, withConstructor, withFactory } from './basics';
 import { withOptions } from './using';
 import { extend, functor, iterate, spread } from './advanced';
 
-export default {
-  es5,
+export default new Map(Object.entries({
   es6,
-  browserify,
   withConstructor,
   including,
   installing,
@@ -18,4 +16,4 @@ export default {
   iterate,
   extend,
   functor
-};
+}));

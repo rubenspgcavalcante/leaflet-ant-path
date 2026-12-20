@@ -47,3 +47,9 @@ jobs:
 
       - name: Build production bundles
         run: yarn build
+
+      - name: Install demo dependencies
+        run: npm ci --prefix docs --no-audit --no-fund
+
+      - name: Build React demo
+        run: npm run build:site --prefix docs

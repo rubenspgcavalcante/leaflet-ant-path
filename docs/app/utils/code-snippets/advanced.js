@@ -15,5 +15,5 @@ export const extend = () =>
 }`;
 
 export const functor = () =>
-  `//New path with translated path
-const newAnthPath = myAntPath.map(pos => latLng(pos.lat + 1, pos.lng + 1));`;
+  `// New path with translated coordinates
+const newAntPath = myAntPath.map(pos => ({ lat: pos.lat + 1, lng: pos.lng + 1 }));`;
