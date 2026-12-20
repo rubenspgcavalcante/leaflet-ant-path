@@ -1,7 +1,12 @@
 # React Leaflet Ant Path
 
+[![react-leaflet-ant-path npm version](https://img.shields.io/npm/v/react-leaflet-ant-path)](https://www.npmjs.com/package/react-leaflet-ant-path)
+
 `react-leaflet-ant-path` provides the `AntPath` React component for the
 [`leaflet-ant-path`](https://www.npmjs.com/package/leaflet-ant-path) layer.
+
+**[Open the live demo](https://rubenspgcavalcante.github.io/leaflet-ant-path) to
+try the React Leaflet example.**
 
 ## Compatibility
 
