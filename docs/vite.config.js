@@ -11,7 +11,13 @@ export default defineConfig(({ command }) => ({
     {
       name: "showcase-dev-entry",
       configureServer(server) {
-        server.middlewares.use((request, _response, next) => {
+        server.middlewares.use((request, response, next) => {
+          if (request.url === "/leaflet-ant-path" || request.url === "/leaflet-ant-path/") {
+            response.writeHead(302, { Location: "/" });
+            response.end();
+            return;
+          }
+
           if (request.url === "/" || request.url === "/index.html") {
             request.url = "/app.html";
           }
