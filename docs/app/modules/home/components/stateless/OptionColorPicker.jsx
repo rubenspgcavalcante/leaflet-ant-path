@@ -1,5 +1,5 @@
 import React from 'react';
-import { ChromePicker } from 'react-color';
+import { HexColorInput, HexColorPicker } from 'react-colorful';
 
 export default ({ property, option, display, align = 'left', onClick, onBlur, onChange }) => (
   <div
@@ -24,7 +24,20 @@ export default ({ property, option, display, align = 'left', onClick, onBlur, on
       </button >
     </div >
     <div className="dropdown-menu" id={`dropdown-menu-${property}`} role="menu" >
-      <ChromePicker onChange={(color) => onChange(color.hex.toUpperCase())} color={option} />
+      <div className="dropdown-content">
+        <HexColorPicker aria-label={`${property} color picker`} color={option} onChange={onChange} />
+        <div className="field mt-3">
+          <div className="control">
+            <HexColorInput
+              aria-label={`${property} hex value`}
+              className="input is-small"
+              color={option}
+              onChange={onChange}
+              prefixed
+            />
+          </div>
+        </div>
+      </div>
     </div >
   </div >
 );
