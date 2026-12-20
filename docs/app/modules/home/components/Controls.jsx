@@ -93,6 +93,7 @@ export default class Controls extends PureComponent {
           <div className="control has-icons-left">
             <div className="select is-rounded">
               <select
+                value={options.use}
                 onChange={ev => {
                   const use = ev.target.value;
                   if (use === vectors.CIRCLE) {
