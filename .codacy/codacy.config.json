@@ -941,7 +941,9 @@
         }
       ],
       "exclude": [
-        "src/__tests__/**"
+        "src/__tests__/**",
+        "docs/assets/**",
+        "docs/package-lock.json"
       ]
     }
   ]
