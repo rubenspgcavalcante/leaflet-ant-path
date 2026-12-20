@@ -26,6 +26,7 @@ export default function AsyncComponent({ component }) {
         if (mounted) setComponent(() => LoadedComponent);
       })
       .catch(loadError => {
+        console.error(`Failed to load the ${component} app section.`, loadError);
         if (mounted) setError(loadError);
       })
       .finally(() => dispatch(loading(false)));
@@ -35,6 +36,15 @@ export default function AsyncComponent({ component }) {
     };
   }, [component, dispatch]);
 
-  if (error) return <p role="alert">This section could not be loaded.</p>;
+  if (error) {
+    const errorMessage = error instanceof Error ? error.message : String(error);
+
+    return (
+      <div role="alert">
+        <p>This section could not be loaded.</p>
+        {import.meta.env.DEV ? <pre>{errorMessage}</pre> : null}
+      </div>
+    );
+  }
   return Component ? <Component /> : null;
 }
