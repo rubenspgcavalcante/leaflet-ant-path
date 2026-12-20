@@ -17,9 +17,10 @@ const environment = nodeEnv === "development" ? development : production;
 const configuration: Configuration = {
   mode: nodeEnv,
   output: {
-    path: path.resolve(__dirname, "dist"),
+    path: path.resolve("./dist"),
     clean: nodeEnv === "production",
     filename: "[name].js",
+    globalObject: "this",
     library: {
       name: "leaflet-ant-path",
       type: "umd"
@@ -27,7 +28,7 @@ const configuration: Configuration = {
   },
   devServer: {
     static: {
-      directory: path.resolve(__dirname, "dev-env")
+      directory: path.resolve("./dev-env")
     },
     hot: true
   },

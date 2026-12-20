@@ -98,6 +98,15 @@ describe("Creates a leaflet polyline with a 'ant-path' animated flux:", () => {
       antPath.remove();
       expect(map.hasLayer(antPath)).toBeFalsy();
     });
+
+    it("Should not duplicate child layers when added again", () => {
+      const antPath = new AntPath(path);
+      antPath.addTo(map);
+      map.removeLayer(antPath);
+      antPath.addTo(map);
+      expect(antPath.getLayers()).toHaveLength(2);
+      expect(map.hasLayer(antPath)).toBeTruthy();
+    });
   });
 
   describe("Should follow all the L.Polygon interface:", () => {
@@ -137,6 +146,17 @@ describe("Creates a leaflet polyline with a 'ant-path' animated flux:", () => {
       const newPath = [L.latLng(0, 0), L.latLng(1, 1)];
       antPath.setLatLngs(newPath);
       expect(antPath.getLatLngs()).toEqual(newPath);
+    });
+
+    it("Should keep both child paths synchronized when splicing", () => {
+      const inserted = L.latLng(5, 6);
+      const removed = antPath.spliceLatLngs(0, 1, inserted);
+      expect(removed).toEqual([samplePath[0]]);
+      expect(antPath.getLatLngs()).toEqual([inserted, samplePath[1]]);
+      expect(antPath.getLayers().map(layer => (layer as L.Polyline).getLatLngs())).toEqual([
+        [inserted, samplePath[1]],
+        [inserted, samplePath[1]]
+      ]);
     });
 
     it("Should be able to set new options", () => {

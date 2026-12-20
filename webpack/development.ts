@@ -1,6 +1,7 @@
 import type {Configuration} from "webpack";
 
 const configuration: Configuration = {
+  target: ["web", "es5"],
   entry: {
     "dev-env": [
       require.resolve("core-js/es/symbol"),

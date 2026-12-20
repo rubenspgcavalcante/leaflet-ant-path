@@ -1,6 +1,7 @@
 import type {Configuration} from "webpack";
 
 const configuration: Configuration = {
+  target: ["web", "es5"],
   entry: {
     "leaflet-ant-path.es6": ["./src/plugin/styles.ts", "./src/plugin/main.ts"],
     "leaflet-ant-path": [

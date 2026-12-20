@@ -1,6 +1,13 @@
 import * as L from "leaflet";
 
-export type PolylineFactory = typeof L.polyline | typeof L.Polyline;
+export type VectorFactory =
+  | typeof L.polyline | typeof L.Polyline
+  | typeof L.polygon | typeof L.Polygon
+  | typeof L.rectangle | typeof L.Rectangle
+  | typeof L.circle | typeof L.Circle
+  | typeof L.circleMarker | typeof L.CircleMarker;
+
+export type AntPathInput = L.LatLngExpression[] | L.LatLngExpression | L.LatLngBounds;
 
 export interface AntPathOptions extends L.PolylineOptions {
   delay?: number;
@@ -8,7 +15,8 @@ export interface AntPathOptions extends L.PolylineOptions {
   paused?: boolean;
   pulseColor?: string;
   reverse?: boolean;
-  use?: PolylineFactory;
+  radius?: number;
+  use?: VectorFactory;
 }
 
 const MAIN_LAYER: unique symbol = Symbol("main");
@@ -25,6 +33,7 @@ export default class AntPath extends L.FeatureGroup {
 
   declare options: AntPathOptions;
   private _path: L.LatLngExpression[];
+  private _vectorInput: AntPathInput;
   private _antPathMap: L.Map | null = null;
   private _animatedPathId: string;
   private _animatedPathClass = "leaflet-ant-path";
@@ -32,10 +41,13 @@ export default class AntPath extends L.FeatureGroup {
   private _hardwareAccClass = "hardware-acceleration";
   private _defaultOptions: AntPathOptions;
 
-  constructor(path: L.LatLngExpression[], customOptions: AntPathOptions = {}) {
+  constructor(path: AntPathInput, customOptions: AntPathOptions = {}) {
     super();
 
-    this._path = path;
+    this._vectorInput = path;
+    this._path = Array.isArray(path) && (path.length === 0 || typeof path[0] !== "number")
+      ? path as L.LatLngExpression[]
+      : [path as L.LatLngExpression];
     this._animatedPathId = `ant-path-${AntPath.pathId++}`;
     this._defaultOptions = {
       use: L.version.startsWith("1.") ? L.polyline : L.Polyline,
@@ -97,19 +109,23 @@ export default class AntPath extends L.FeatureGroup {
     return {pathOpts, pulseOpts};
   }
 
-  private _createLayer(path: L.LatLngExpression[], options: L.PolylineOptions): AntPathPolyline {
+  private _createLayer(path: AntPathInput, options: AntPathOptions): AntPathPolyline {
     const use = this.options.use || L.polyline;
     if (L.version.startsWith("1.")) {
-      return (use as typeof L.polyline)(path, options) as AntPathPolyline;
+      const factory = use as (input: AntPathInput, style: AntPathOptions) => L.Polyline;
+      return factory(path, options) as AntPathPolyline;
     }
     const PolylineClass = use as typeof L.Polyline;
-    return new PolylineClass(path, options) as AntPathPolyline;
+    return new (PolylineClass as typeof L.Polyline)(
+      path as L.LatLngExpression[],
+      options
+    ) as AntPathPolyline;
   }
 
   private _mount(): void {
     const {pathOpts, pulseOpts} = this._processOptions();
-    this.addLayer((this[MAIN_LAYER] = this._createLayer(this._path, pathOpts)));
-    this.addLayer((this[PULSE_LAYER] = this._createLayer(this._path, pulseOpts)));
+    this.addLayer((this[MAIN_LAYER] = this._createLayer(this._vectorInput, pathOpts)));
+    this.addLayer((this[PULSE_LAYER] = this._createLayer(this._vectorInput, pulseOpts)));
   }
 
   private _calculateAnimationSpeed = (): void => {
@@ -131,13 +147,13 @@ export default class AntPath extends L.FeatureGroup {
     });
   };
 
-  private _pureReverse(): void {
+  private _applyReverseClass(): void {
     const el = this[PULSE_LAYER].getElement();
     if (el) {
       if (this.options.reverse) {
-        el.classList.remove(this._reversePathClass);
-      } else {
         el.classList.add(this._reversePathClass);
+      } else {
+        el.classList.remove(this._reversePathClass);
       }
     }
   }
@@ -145,7 +161,7 @@ export default class AntPath extends L.FeatureGroup {
   onAdd(map: L.Map): this {
     this._antPathMap = map;
     this._antPathMap.on("zoomend", this._calculateAnimationSpeed, this);
-    this._mount();
+    super.onAdd(map);
     this._calculateAnimationSpeed();
     return this;
   }
@@ -153,6 +169,7 @@ export default class AntPath extends L.FeatureGroup {
   onRemove(map: L.Map): this {
     map.off("zoomend", this._calculateAnimationSpeed, this);
     this._antPathMap = null;
+    super.onRemove(map);
     return this;
   }
 
@@ -198,7 +215,7 @@ export default class AntPath extends L.FeatureGroup {
   }
 
   setStyle(options: AntPathOptions): this {
-    const {paused, delay, reverse} = {...this.options, ...options};
+    const {paused, delay} = {...this.options, ...options};
     if (paused) {
       this.pause();
     } else {
@@ -209,10 +226,6 @@ export default class AntPath extends L.FeatureGroup {
       this.options.delay = delay || this._defaultOptions.delay;
       this._calculateAnimationSpeed();
     }
-    if (typeof reverse !== "undefined" && reverse !== this.options.reverse) {
-      this._pureReverse();
-    }
-
     this.options = {...this.options, ...options};
     const {pathOpts, pulseOpts} = this._processOptions();
     this[MAIN_LAYER].setStyle(pathOpts);
@@ -221,8 +234,8 @@ export default class AntPath extends L.FeatureGroup {
   }
 
   reverse(): this {
-    this._pureReverse();
     this.options.reverse = !this.options.reverse;
+    this._applyReverseClass();
     return this;
   }
 
@@ -240,6 +253,7 @@ export default class AntPath extends L.FeatureGroup {
   }
 
   setLatLngs(latlngs: L.LatLngExpression[]): this {
+    this._vectorInput = latlngs;
     this._path = latlngs;
     this[MAIN_LAYER].setLatLngs(latlngs);
     this[PULSE_LAYER].setLatLngs(latlngs);
@@ -251,8 +265,17 @@ export default class AntPath extends L.FeatureGroup {
   }
 
   spliceLatLngs(index: number, deleteCount: number, ...latlngs: L.LatLngExpression[]): L.LatLng[] {
-    const removed = this[MAIN_LAYER].spliceLatLngs(index, deleteCount, ...latlngs);
-    this[PULSE_LAYER].spliceLatLngs(index, deleteCount, ...latlngs);
+    const current = this[MAIN_LAYER].getLatLngs();
+    if (!Array.isArray(current) || (current.length > 0 && !(current[0] instanceof L.LatLng))) {
+      throw new Error("spliceLatLngs only supports a flat path");
+    }
+    const flatPath = current as L.LatLng[];
+    const nextPath = [...flatPath];
+    const removed = nextPath.splice(index, deleteCount, ...latlngs.map(value => L.latLng(value)));
+    this._path = nextPath;
+    this._vectorInput = nextPath;
+    this[MAIN_LAYER].setLatLngs(nextPath);
+    this[PULSE_LAYER].setLatLngs(nextPath);
     return removed;
   }
 
