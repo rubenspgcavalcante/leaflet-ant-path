@@ -3,7 +3,7 @@
 .github/
 coverage/
 node_modules/
-karma/
+jest/
 webpack/
 dev-env/
 src/
@@ -20,7 +20,6 @@ assets/
 .travis.yml
 .prettierrc
 yarn.lock
-karma.conf.js
-webpack.config.js
-webpack.tests.js
-webpack.tests.js.map
+webpack.config.ts
+jest.config.ts
+tsconfig*.json

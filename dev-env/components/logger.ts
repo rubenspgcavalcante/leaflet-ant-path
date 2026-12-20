@@ -1,14 +1,16 @@
 export default class Logger {
-  constructor(container) {
+  private _element: HTMLElement;
+
+  constructor(container: HTMLElement) {
     this._element = container;
     this.log("");
   }
 
-  _format(msg) {
+  private _format(msg: unknown): string {
     return typeof msg === "string" ? msg : JSON.stringify(msg, null, 2);
   }
 
-  log(message) {
+  log(message: unknown): void {
     const template = `
             <div class="col m6 s12">      
                 <div class="card">

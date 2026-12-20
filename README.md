@@ -1,11 +1,9 @@
 # Leaflet Ant Path
 ![leaflet-ant-path logo](/assets/ant-path.png)  
-[![Build Status](https://travis-ci.org/rubenspgcavalcante/leaflet-ant-path.svg?branch=master)](https://travis-ci.org/rubenspgcavalcante/leaflet-ant-path)
+[![Build Status](https://api.travis-ci.com/rubenspgcavalcante/leaflet-ant-path.svg?branch=master)](https://app.travis-ci.com/github/rubenspgcavalcante/leaflet-ant-path)
 [![NPM Downloads](https://img.shields.io/npm/dt/leaflet-ant-path.svg)](https://www.npmjs.com/package/leaflet-ant-path)
-[![Codacy Badge](https://api.codacy.com/project/badge/Grade/ca1062428b51428b8204e9044d4fdc3b)](https://www.codacy.com/app/rubenspgcavalcante/leaflet-ant-path?utm_source=github.com&amp;utm_medium=referral&amp;utm_content=rubenspgcavalcante/leaflet-ant-path&amp;utm_campaign=Badge_Grade)
+[![Codacy Badge](https://app.codacy.com/project/badge/Grade/93330b8ef49b409e86ccf3b4c98dd72f)](https://app.codacy.com/gh/rubenspgcavalcante/leaflet-ant-path/dashboard?utm_source=gh&utm_medium=referral&utm_content=&utm_campaign=Badge_grade)
 [![npm version](https://badge.fury.io/js/leaflet-ant-path.svg)](https://badge.fury.io/js/leaflet-ant-path)
-[![Bower version](https://badge.fury.io/bo/leaflet-ant-path.svg)](https://badge.fury.io/bo/leaflet-ant-path)
-[![Greenkeeper badge](https://badges.greenkeeper.io/rubenspgcavalcante/leaflet-ant-path.svg)](https://greenkeeper.io/)
 
 ## *Creates a leaflet polyline with a 'ant-path' animated flux*
 [Live demo here](http://rubenspgcavalcante.github.io/leaflet-ant-path)  
@@ -32,6 +30,19 @@ Or just [download](https://github.com/rubenspgcavalcante/leaflet-ant-path-bower/
 
 ## Requirements
   - Leaflet >=1, including 2.0.0 beta releases
+
+## TypeScript
+The package includes TypeScript declarations for `AntPath`, the `antPath` factory, and plugin options.
+Leaflet 1.x projects also need `@types/leaflet`; Leaflet 2 includes its own types.
+
+```typescript
+import { AntPath, antPath } from "leaflet-ant-path";
+import type { AntPathOptions } from "leaflet-ant-path";
+
+const options: AntPathOptions = { color: "blue", pulseColor: "white", delay: 400 };
+const route = new AntPath(latlngs, options);
+const sameRoute = antPath(latlngs, options);
+```
     
 ## Browsers support
 

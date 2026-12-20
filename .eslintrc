@@ -1,9 +1,11 @@
 {
-  "parser": "@babel/eslint-parser",
+  "parser": "@typescript-eslint/parser",
   "parserOptions": {
-    "ecmaVersion": 6,
+    "ecmaVersion": 2022,
     "sourceType": "module"
   },
+  "plugins": ["@typescript-eslint"],
+  "extends": ["eslint:recommended", "plugin:@typescript-eslint/recommended"],
   "rules": {
     "no-console": "off",
     "no-debugger": "off",
@@ -12,16 +14,29 @@
     "max-len": [1, 100, 2, {"ignoreComments": true}],
     "curly": ["error", "all"]
   },
-  "extends": "eslint:recommended",
+  "overrides": [
+    {
+      "files": ["**/*.ts"],
+      "rules": {
+        "no-undef": "off",
+        "no-unused-vars": "off",
+        "@typescript-eslint/no-unused-vars": "error"
+      }
+    }
+  ],
   "globals": {
-    "L": true
+    "L": true,
+    "describe": "readonly",
+    "it": "readonly",
+    "beforeEach": "readonly",
+    "expect": "readonly",
+    "jest": "readonly"
   },
   "env": {
     "browser": true,
     "es6": true,
     "commonjs": true,
     "phantomjs": true,
-    "jasmine": true,
     "node": true
   }
 }

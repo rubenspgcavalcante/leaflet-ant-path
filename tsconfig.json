@@ -1,0 +1,20 @@
+{
+  "compilerOptions": {
+    "target": "ES5",
+    "module": "ESNext",
+    "moduleResolution": "node",
+    "strict": true,
+    "downlevelIteration": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "declaration": true,
+    "emitDeclarationOnly": true,
+    "declarationDir": "dist/types",
+    "rootDir": "src"
+  },
+  "ts-node": {
+    "compilerOptions": {"module": "CommonJS"}
+  },
+  "include": ["src/plugin/**/*.ts"],
+  "exclude": ["src/plugin/styles.ts", "src/specs", "src/__tests__"]
+}
