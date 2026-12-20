@@ -11,7 +11,7 @@ describe("Creates a leaflet polyline with a 'ant-path' animated flux:", () => {
 
   it("Should use two polylines to stack in a animation", () => {
     const fakePolyline = L.polyline(path);
-    const use = jest.fn(() => fakePolyline) as unknown as typeof L.polyline;
+    const use = (jest.fn(() => fakePolyline) as unknown) as typeof L.polyline;
 
     new AntPath(path, { use });
     expect(use).toHaveBeenCalledTimes(2);
@@ -52,6 +52,19 @@ describe("Creates a leaflet polyline with a 'ant-path' animated flux:", () => {
         return L.latLng(latLng.lat + 1, latLng.lng + 1);
       });
       expect(otherAntPath).not.toEqual(antPath);
+    });
+
+    it("Should give the mapped path its own renderer", () => {
+      const original = new AntPath(path);
+      const mapped = original.map(position => position);
+      const firstMap = L.map(document.createElement("div"));
+      const secondMap = L.map(document.createElement("div"));
+
+      expect(mapped.options.renderer).not.toBe(original.options.renderer);
+      original.addTo(firstMap);
+      mapped.addTo(secondMap);
+      expect(firstMap.hasLayer(original)).toBeTruthy();
+      expect(secondMap.hasLayer(mapped)).toBeTruthy();
     });
 
     it("Should return the referent child instance as result when mapped", () => {
@@ -142,10 +155,41 @@ describe("Creates a leaflet polyline with a 'ant-path' animated flux:", () => {
       expect(antPath.getLatLngs()).toEqual([...samplePath, coord]);
     });
 
+    it("Should synchronize layers when a child coordinate list is supplied", () => {
+      const coord = L.latLng(42, 42);
+      const [mainLayer] = antPath.getLayers() as L.Polyline[];
+      antPath.addLatLng(coord, mainLayer.getLatLngs() as L.LatLng[]);
+
+      expect(antPath.getLayers().map(layer => (layer as L.Polyline).getLatLngs())).toEqual([
+        [...samplePath, coord],
+        [...samplePath, coord]
+      ]);
+    });
+
+    it("Should synchronize layers when the pulse coordinate list is supplied", () => {
+      const coord = L.latLng(42, 42);
+      const [, pulseLayer] = antPath.getLayers() as L.Polyline[];
+      antPath.addLatLng(coord, pulseLayer.getLatLngs() as L.LatLng[]);
+
+      expect(antPath.getLayers().map(layer => (layer as L.Polyline).getLatLngs())).toEqual([
+        [...samplePath, coord],
+        [...samplePath, coord]
+      ]);
+    });
+
     it("Should be able to set a entire new path", () => {
       const newPath = [L.latLng(0, 0), L.latLng(1, 1)];
       antPath.setLatLngs(newPath);
       expect(antPath.getLatLngs()).toEqual(newPath);
+    });
+
+    it("Should accept nested polygon coordinate paths", () => {
+      const rings: L.LatLngExpression[][] = [samplePath, [L.latLng(5, 6), L.latLng(7, 8)]];
+      const polygonPath = antPathFactory(rings, { use: L.polygon });
+
+      expect(polygonPath.getLatLngs()).toEqual(rings);
+      polygonPath.setLatLngs(rings);
+      expect(polygonPath.getLatLngs()).toEqual(rings);
     });
 
     it("Should keep both child paths synchronized when splicing", () => {
@@ -167,9 +211,39 @@ describe("Creates a leaflet polyline with a 'ant-path' animated flux:", () => {
       expect(antPath.options.pulseColor).toEqual(options.pulseColor);
     });
 
+    it("Should update animation classes when style options change and after re-adding", () => {
+      const testMap = L.map(document.createElement("div")).setView([0, 0], 1);
+      antPath.addTo(testMap);
+      antPath.setStyle({ reverse: true, hardwareAcceleration: true });
+
+      const pulseLayer = antPath.getLayers()[1] as L.Polyline;
+      expect(pulseLayer.getElement()?.classList.contains("leaflet-ant-path-reverse")).toBeTruthy();
+      expect(
+        pulseLayer.getElement()?.classList.contains("leaflet-ant-path-hardware-acceleration")
+      ).toBeTruthy();
+
+      testMap.removeLayer(antPath);
+      antPath.addTo(testMap);
+      expect(pulseLayer.getElement()?.classList.contains("leaflet-ant-path-reverse")).toBeTruthy();
+      expect(
+        pulseLayer.getElement()?.classList.contains("leaflet-ant-path-hardware-acceleration")
+      ).toBeTruthy();
+    });
+
+    it("Should set a finite animation duration at zoom level zero", () => {
+      const zoomZeroMap = L.map(document.createElement("div"), { minZoom: 0 }).setView([0, 0], 0);
+      antPath.addTo(zoomZeroMap);
+      zoomZeroMap.fire("zoomend");
+
+      const pulseLayer = antPath.getLayers()[1] as L.Polyline;
+      const element = pulseLayer.getElement();
+      expect(element).toBeTruthy();
+      expect(element?.style.animationDuration).not.toContain("Infinity");
+    });
+
     it("Should be able to redraw the two composite paths", () => {
       const fakePolyline = L.polyline(path);
-      const use = jest.fn(() => fakePolyline) as unknown as typeof L.polyline;
+      const use = (jest.fn(() => fakePolyline) as unknown) as typeof L.polyline;
       jest.spyOn(fakePolyline, "redraw");
 
       new AntPath(path, { ...options, use }).redraw();
