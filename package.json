@@ -3,6 +3,10 @@
   "private": true,
   "packageManager": "yarn@1.22.22",
   "workspaces": ["packages/*", "docs"],
+  "resolutions": {
+    "websocket-driver": "^0.8.3",
+    "uuid": "^11.1.1"
+  },
   "scripts": {
     "build": "yarn workspace leaflet-ant-path build && yarn workspace react-leaflet-ant-path build && yarn workspace leaflet-ant-path-showcase build:site",
     "test": "yarn workspace leaflet-ant-path test && yarn workspace react-leaflet-ant-path test",

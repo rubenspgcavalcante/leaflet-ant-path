@@ -38,7 +38,6 @@
     "file-loader": "^6.2.0",
     "leaflet": "2.0.0-beta.5",
     "leaflet-v1": "npm:leaflet@1.5.1",
-    "materialize-css": "^1.0.0",
     "prettier": "^1.18.2",
     "regenerator-runtime": "^0.13.3",
     "style-loader": "^4.0.0",

@@ -1,5 +1,12 @@
+.top-nav {
+  padding: 1rem 3rem;
+  background: #1976d2;
+  color: #fff;
+  font-size: 1.25rem;
+}
+
 .brand-logo.title {
-  padding-left: 3rem;
+  text-decoration: none;
 }
 
 .map-container {
