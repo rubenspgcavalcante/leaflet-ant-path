@@ -1,6 +1,6 @@
 import React from "react";
 import DocSection from "./DocSection";
-import CodeSnippet from "modules/ui/components/stateless/CodeSnippet";
+import CodeBlock from "./CodeBlock";
 import Table from "modules/ui/components/stateless/Table";
 import Info from "./Info";
 
@@ -40,10 +40,9 @@ export default ({ title, id }) => (
       </a>
       (or vector given on <b>option.use</b>), plus the following options:
     </p>
-    <div className="highlight">
-      <CodeSnippet id="withOptions" />
+    <CodeBlock id="withOptions">
       <Info>The above options are the default ones</Info>
-    </div>
+    </CodeBlock>
     <p>
       <b>Supported Vectors</b>
     </p>
