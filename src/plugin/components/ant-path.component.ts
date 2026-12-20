@@ -44,6 +44,14 @@ function isLatLngExpression(value: unknown): value is L.LatLngExpression {
   return typeof value === "object" && value !== null && "lat" in value && "lng" in value;
 }
 
+function leafletV1PolylineFactory(): typeof L.polyline {
+  const factory = Reflect.get(L, "polyline") as typeof L.polyline | undefined;
+  if (!factory) {
+    throw new Error("Leaflet 1's polyline factory is unavailable.");
+  }
+  return factory;
+}
+
 function createLatLng(expression: L.LatLngExpression): L.LatLng {
   if (expression instanceof L.LatLng) {
     return expression;
@@ -135,7 +143,7 @@ export default class AntPath extends L.FeatureGroup {
     this._vectorInput = cloneAntPathInput(path);
     this._animatedPathId = `ant-path-${AntPath.pathId++}`;
     this._defaultOptions = {
-      use: this._isLeafletV1() ? L.polyline : L.Polyline,
+      use: this._isLeafletV1() ? leafletV1PolylineFactory() : L.Polyline,
       paused: false,
       reverse: false,
       hardwareAcceleration: false,
@@ -222,7 +230,7 @@ export default class AntPath extends L.FeatureGroup {
   }
 
   private _createLayer(path: AntPathInput, options: AntPathOptions): AntPathPolyline {
-    const use = this.options.use || L.polyline;
+    const use = this.options.use || (this._isLeafletV1() ? leafletV1PolylineFactory() : L.Polyline);
     const independentPath = cloneAntPathInput(path);
     if (this._isLeafletV1()) {
       const factory = use as (input: AntPathInput, style: AntPathOptions) => L.Polyline;
