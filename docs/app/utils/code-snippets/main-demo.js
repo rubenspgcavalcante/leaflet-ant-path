@@ -5,7 +5,19 @@ const vectorClasses = new Map([
   ["rectangle", "Rectangle"]
 ]);
 
-const formatOptions = options => JSON.stringify(options, null, 2).replace(/^\{|\}$/g, "");
+const formatOptions = (options, indentation = 2) => {
+  const spaces = " ".repeat(indentation);
+  return Object.entries(options)
+    .map(([key, value]) => {
+      const property = /^[A-Za-z_$][\w$]*$/.test(key) ? key : JSON.stringify(key);
+      const formattedValue = (JSON.stringify(value, null, 2) ?? "undefined")
+        .split("\n")
+        .map((line, index) => (index === 0 ? line : `${spaces}${line}`))
+        .join("\n");
+      return `\n${spaces}${property}: ${formattedValue},`;
+    })
+    .join("");
+};
 
 export const es6 = ({ use, ...options }) => {
   const vectorClass = vectorClasses.get(use) ?? "Polyline";
@@ -43,7 +55,7 @@ export default function RouteMap() {
       <AntPath
         positions={route}
         options={{
-          use: ${vectorClass},${formatOptions(options)}
+          use: ${vectorClass},${formatOptions(options, 10)}
         }}
       />
     </MapContainer>
