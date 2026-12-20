@@ -8,7 +8,7 @@ import pathData from "./sample-path.json";
 
 import "materialize-css/dist/css/materialize.min.css";
 import "leaflet/dist/leaflet.css";
-import "./style/dev-env.sass";
+import "./style/dev-env.css";
 
 document.addEventListener("DOMContentLoaded", () => {
   const logContainer = document.getElementById("log-container");
