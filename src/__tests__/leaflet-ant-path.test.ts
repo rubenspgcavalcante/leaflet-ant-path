@@ -1,8 +1,9 @@
 import L from "leaflet";
+import { beforeEach, describe, expect, it, jest } from "@jest/globals";
 import { AntPath, antPath as antPathFactory } from "../plugin/main";
 
 describe("Creates a leaflet polyline with a 'ant-path' animated flux:", () => {
-  let spy, path;
+  let path: L.LatLng[];
 
   beforeEach(() => {
     path = [L.latLng(0, 0), L.latLng(1, 1)];
@@ -10,11 +11,10 @@ describe("Creates a leaflet polyline with a 'ant-path' animated flux:", () => {
 
   it("Should use two polylines to stack in a animation", () => {
     const fakePolyline = L.polyline(path);
-    spy = spyOn(L, "polyline").and.callFake(() => fakePolyline);
+    const use = jest.fn(() => fakePolyline) as unknown as typeof L.polyline;
 
-    new AntPath([0, 0]);
-    expect(L.polyline).toHaveBeenCalled();
-    expect(spy.calls.count()).toBe(2);
+    new AntPath(path, { use });
+    expect(use).toHaveBeenCalledTimes(2);
   });
 
   it("Should be spreadable into a coordinates collection", () => {
@@ -41,32 +41,37 @@ describe("Creates a leaflet polyline with a 'ant-path' animated flux:", () => {
 
   it("Should expose a factory to create new instances", () => {
     const fabricated = antPathFactory(path);
-    expect(fabricated).toEqual(jasmine.any(AntPath));
+    expect(fabricated).toEqual(expect.any(AntPath));
   });
 
   describe("Behave as a Functor", () => {
     it("Should return a new AntPath as result when mapped", () => {
       const antPath = new AntPath([L.latLng(0, 1), L.latLng(2, 3)]);
-      const otherAntPath = antPath.map(pos => L.latLng(pos.lat + 1, pos.lng + 1));
+      const otherAntPath = antPath.map(pos => {
+        const latLng = L.latLng(pos);
+        return L.latLng(latLng.lat + 1, latLng.lng + 1);
+      });
       expect(otherAntPath).not.toEqual(antPath);
     });
 
     it("Should return the referent child instance as result when mapped", () => {
       class ChildAntPath extends AntPath {
-        constructor(...args) {
+        constructor(...args: ConstructorParameters<typeof AntPath>) {
           super(...args);
         }
       }
 
       const child = new ChildAntPath(path);
       const childCopy = child.map(pos => pos);
-      expect(childCopy).toEqual(jasmine.any(ChildAntPath));
+      expect(childCopy).toEqual(expect.any(ChildAntPath));
     });
   });
 
   describe("Should follow all the Layer interface", () => {
-    let map;
-    beforeEach(() => (map = L.map(document.createElement("div"))));
+    let map: L.Map;
+    beforeEach(() => {
+      map = L.map(document.createElement("div"));
+    });
 
     it("Should be able to add it to a map", () => {
       const antPath = new AntPath(path);
@@ -98,8 +103,10 @@ describe("Creates a leaflet polyline with a 'ant-path' animated flux:", () => {
   describe("Should follow all the L.Polygon interface:", () => {
     const options = { color: "white", pulseColor: "red" };
     const samplePath = [L.latLng(1, 2), L.latLng(3, 4)];
-    let antPath;
-    beforeEach(() => (antPath = new AntPath(samplePath, options)));
+    let antPath: AntPath;
+    beforeEach(() => {
+      antPath = new AntPath(samplePath, options);
+    });
 
     it("Should be able to provide the current latLngs", () => {
       expect(antPath.getLatLngs()).toEqual(samplePath);
@@ -111,9 +118,9 @@ describe("Creates a leaflet polyline with a 'ant-path' animated flux:", () => {
 
     it("Should be able to provide itself as a GeoJSON", () => {
       expect(antPath.toGeoJSON()).toEqual(
-        jasmine.objectContaining({
+        expect.objectContaining({
           type: "Feature",
-          geometry: jasmine.objectContaining({
+          geometry: expect.objectContaining({
             type: "LineString"
           })
         })
@@ -142,10 +149,10 @@ describe("Creates a leaflet polyline with a 'ant-path' animated flux:", () => {
 
     it("Should be able to redraw the two composite paths", () => {
       const fakePolyline = L.polyline(path);
-      spy = spyOn(L, "polyline").and.callFake(() => fakePolyline);
-      spyOn(fakePolyline, "redraw");
+      const use = jest.fn(() => fakePolyline) as unknown as typeof L.polyline;
+      jest.spyOn(fakePolyline, "redraw");
 
-      new AntPath(path, options).redraw();
+      new AntPath(path, { ...options, use }).redraw();
       expect(fakePolyline.redraw).toHaveBeenCalledTimes(2);
     });
   });

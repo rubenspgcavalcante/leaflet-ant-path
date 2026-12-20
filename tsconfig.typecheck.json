@@ -1,0 +1,18 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "declaration": true,
+    "emitDeclarationOnly": false,
+    "noEmit": true,
+    "rootDir": ".",
+    "resolveJsonModule": true
+  },
+  "include": [
+    "src/**/*.ts",
+    "dev-env/**/*.ts",
+    "jest.config.ts",
+    "jest/**/*.ts",
+    "webpack.config.ts",
+    "webpack/**/*.ts"
+  ]
+}

@@ -1,21 +1,25 @@
-import { Map, tileLayer } from "leaflet";
+import * as L from "leaflet";
 
-export default class MyMap extends Map {
-  constructor(id, title, container) {
+export default class MyMap extends L.Map {
+  constructor(id: string, title: string, container: HTMLElement) {
     container.appendChild(MyMap._renderContainer(id, title));
     super(id, { preferCanvas: true });
 
-    tileLayer("http://{s}.tile.osm.org/{z}/{x}/{y}.png", {
+    L.tileLayer("http://{s}.tile.osm.org/{z}/{x}/{y}.png", {
       attribution: "&copy; <a href='http://osm.org/copyright'>OpenStreetMap</a> contributors"
     }).addTo(this);
   }
 
-  addLayer(layer) {
+  addLayer(layer: L.Layer): this {
     super.addLayer(layer);
-    layer.getBounds && super.fitBounds(layer.getBounds());
+    const boundsLayer = layer as L.Layer & {getBounds?: () => L.LatLngBounds};
+    if (boundsLayer.getBounds) {
+      super.fitBounds(boundsLayer.getBounds());
+    }
+    return this;
   }
 
-  static _renderContainer(id, title) {
+  static _renderContainer(id: string, title: string): HTMLElement {
     const template = `<div class="col m6 s12">
             <div class="card">
                 <div class="card-content">
@@ -27,6 +31,6 @@ export default class MyMap extends Map {
     const wrapper = document.createElement("div");
     wrapper.innerHTML = template;
 
-    return wrapper.firstChild;
+    return wrapper.firstElementChild as HTMLElement;
   }
 }
