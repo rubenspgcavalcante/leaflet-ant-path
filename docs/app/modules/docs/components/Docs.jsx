@@ -20,7 +20,7 @@ export default class Docs extends PureComponent {
           </div >
           <div className="column is-10" >
             <div className="container" >
-              {docsSection.map(({ id, title, Component }) => <Component key={id} id={id} title={title} />)}
+              {docsSection.map(({ id, title, Component, variant }) => <Component key={id} id={id} title={title} variant={variant} />)}
             </div >
           </div >
         </div >
