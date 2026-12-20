@@ -19,9 +19,9 @@ Leaflet plugin, its React Leaflet adapter, and the interactive demo and docs.
 
 | Workspace | npm package |
 | --- | --- |
-| `packages/leaflet-ant-path` | [![leaflet-ant-path npm version](https://img.shields.io/npm/v/leaflet-ant-path)](https://www.npmjs.com/package/leaflet-ant-path) |
-| `packages/react-leaflet-ant-path` | [![react-leaflet-ant-path npm version](https://img.shields.io/npm/v/react-leaflet-ant-path)](https://www.npmjs.com/package/react-leaflet-ant-path) |
-| `docs` | Private demo and documentation site |
+| [`packages/leaflet-ant-path`](https://github.com/rubenspgcavalcante/leaflet-ant-path/tree/master/packages/leaflet-ant-path) | [![leaflet-ant-path npm version](https://img.shields.io/npm/v/leaflet-ant-path)](https://www.npmjs.com/package/leaflet-ant-path) |
+| [`packages/react-leaflet-ant-path`](https://github.com/rubenspgcavalcante/leaflet-ant-path/tree/master/packages/react-leaflet-ant-path) | [![react-leaflet-ant-path npm version](https://img.shields.io/npm/v/react-leaflet-ant-path)](https://www.npmjs.com/package/react-leaflet-ant-path) |
+| [`docs`](https://github.com/rubenspgcavalcante/leaflet-ant-path/tree/master/docs) | Private demo and documentation site |
 
 The root uses Yarn Classic workspaces. Install dependencies and run the checks
 from the repository root:
