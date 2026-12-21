@@ -18,7 +18,7 @@ function RouteMap({ positions }) {
   return (
     <MapContainer center={positions[0]} zoom={12}>
       <TileLayer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" />
-      <AntPath positions={positions} options={{ color: "blue", pulseColor: "white" }} />
+      <AntPath positions={positions} options={{ color: "#287A10CC", pulseColor: "white" }} />
     </MapContainer>
   );
 }`;

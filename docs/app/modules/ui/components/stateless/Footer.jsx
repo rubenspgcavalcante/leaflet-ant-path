@@ -1,9 +1,9 @@
 import React from 'react';
 
 export default () => (
-  <div className="footer" >
-    <div className="is-pulled-right" >
-      Hosted with <i className="fa fa-heart-o" /> by GitHub <i className="fa fa-github-alt" />
-    </div >
-  </div >
+  <footer className="site-footer">
+    <span>Leaflet Ant Path</span>
+    <span>Animated route geometry for Leaflet maps</span>
+    <span>Hosted with GitHub Pages</span>
+  </footer>
 );

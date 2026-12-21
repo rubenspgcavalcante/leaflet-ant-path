@@ -56,7 +56,7 @@ export const loadRouteEpic = action$ =>
       concat(
         of(loading(true)),
         from(loadJson(routeLoaders, "paths", name)).pipe(
-          mergeMap(path => of(routeLoaded(name, routeDecoder(path)), loading(false))),
+          mergeMap(path => of(routeLoaded(name, routeDecoder(path.default)), loading(false))),
           catchError(() => of(loading(false)))
         )
       )

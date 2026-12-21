@@ -29,11 +29,11 @@ const App = connect(mapStateToProps)(({ appRoutes }) => (
     <div id="react-app">
       <Header />
       <Loader />
-      <div className="section">
+      <div className="app-content">
         <AppRoutes appRoutes={appRoutes} />
-      </div >
+      </div>
       <Footer />
-    </div >
+    </div>
   </BrowserRouter>
 ));
 

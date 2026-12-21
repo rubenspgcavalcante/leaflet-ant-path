@@ -5,7 +5,7 @@ export default class Docs extends PureComponent {
 
   render() {
     return (
-      <div className="container" >
+      <main className="docs-page">
         <h1 className="title" >Introduction</h1 >
         <h2 className="subtitle" >How to setup and basic configuration</h2 >
         <hr />
@@ -24,7 +24,7 @@ export default class Docs extends PureComponent {
             </div >
           </div >
         </div >
-      </div >
+      </main>
     );
   }
 }

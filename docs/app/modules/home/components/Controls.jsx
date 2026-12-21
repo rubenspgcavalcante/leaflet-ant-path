@@ -17,20 +17,38 @@ const ToggleOptions = ({ options, onChange }) => (
   <div className="field">
     <div className="control is-inline">
       <label className="checkbox">
-        <input type="checkbox" checked={options.paused} onChange={ev => onChange({ paused: ev.target.checked })} />
-        <small><b>paused</b></small>
+        <input
+          type="checkbox"
+          checked={options.paused}
+          onChange={ev => onChange({ paused: ev.target.checked })}
+        />
+        <small>
+          <b>paused</b>
+        </small>
       </label>
     </div>
     <div className="control is-inline">
       <label className="checkbox">
-        <input type="checkbox" checked={options.reverse} onChange={ev => onChange({ reverse: ev.target.checked })} />
-        <small><b>reverse</b></small>
+        <input
+          type="checkbox"
+          checked={options.reverse}
+          onChange={ev => onChange({ reverse: ev.target.checked })}
+        />
+        <small>
+          <b>reverse</b>
+        </small>
       </label>
     </div>
     <div className="control is-inline">
       <label className="checkbox">
-        <input type="checkbox" checked={options.hardwareAcceleration} onChange={ev => onChange({ hardwareAcceleration: ev.target.checked })} />
-        <small><b>hardwareAcceleration</b></small>
+        <input
+          type="checkbox"
+          checked={options.hardwareAcceleration}
+          onChange={ev => onChange({ hardwareAcceleration: ev.target.checked })}
+        />
+        <small>
+          <b>hardwareAcceleration</b>
+        </small>
       </label>
     </div>
   </div>
@@ -58,7 +76,7 @@ export default class Controls extends PureComponent {
   closeDropdown(id) {
     const capitalized = id[0].toUpperCase() + id.slice(1);
     const property = `show${capitalized}Picker`;
-    this.setState(prev => ({ [property]: false }));
+    this.setState(() => ({ [property]: false }));
   }
 
   toggleDropdown(id) {
@@ -82,19 +100,19 @@ export default class Controls extends PureComponent {
 
     return (
       <div>
-        <span className="subtitle">
-          <span className="icon">
-            <i className="fa fa-cogs" />
-          </span>{" "}
-          Options
-        </span>
-        <a className="button is-small is-pulled-right" onClick={onReset}>
-          <span className="icon is-small">
-            <i className="fa fa-reply" />
-          </span>
-          <span>reset</span>
-        </a>
-        <hr />
+        <div className="instrument-heading">
+          <div>
+            <h2>Instruments</h2>
+          </div>
+          <button
+            aria-label="Reset route settings"
+            className="reset-control"
+            onClick={onReset}
+            type="button"
+          >
+            Reset
+          </button>
+        </div>
         <ToggleOptions options={options} onChange={delayedChange} />
         <div className="field">
           <div className="control has-icons-left">

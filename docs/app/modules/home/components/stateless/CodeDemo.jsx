@@ -1,17 +1,16 @@
-import React, { useState } from 'react';
-import CodeSnippet from 'modules/ui/components/stateless/CodeSnippet';
+import React, { useState } from "react";
+import CodeSnippet from "modules/ui/components/stateless/CodeSnippet";
 
 export default function CodeDemo({ options }) {
-  const [activeTab, setActiveTab] = useState('esm');
-  const [language, setLanguage] = useState('typescript');
+  const [activeTab, setActiveTab] = useState("esm");
+  const [language, setLanguage] = useState("typescript");
   const tabs = [
-    { id: 'esm', label: 'Leaflet 2 ESM', snippet: 'es6' },
-    { id: 'react', label: 'React Leaflet', snippet: 'reactExample' }
+    { id: "esm", label: "Leaflet 2 ESM", snippet: "es6" },
+    { id: "react", label: "React Leaflet", snippet: "reactExample" }
   ];
-  const activeSnippet = tabs.find(tab => tab.id === activeTab)?.snippet ?? 'es6';
-  const codeLanguage = activeTab === 'react'
-    ? (language === 'typescript' ? 'tsx' : 'jsx')
-    : language;
+  const activeSnippet = tabs.find(tab => tab.id === activeTab)?.snippet ?? "es6";
+  const codeLanguage =
+    activeTab === "react" ? (language === "typescript" ? "tsx" : "jsx") : language;
   const activateTab = index => {
     const nextTab = tabs[(index + tabs.length) % tabs.length];
     setActiveTab(nextTab.id);
@@ -23,7 +22,7 @@ export default function CodeDemo({ options }) {
       <div className="tabs is-centered is-boxed" role="tablist" aria-label="Usage example">
         <ul>
           {tabs.map(tab => (
-            <li className={activeTab === tab.id ? 'is-active' : ''} key={tab.id}>
+            <li className={activeTab === tab.id ? "is-active" : ""} key={tab.id}>
               <a
                 aria-controls="usage-example-panel"
                 aria-selected={activeTab === tab.id}
@@ -34,10 +33,10 @@ export default function CodeDemo({ options }) {
                   setActiveTab(tab.id);
                 }}
                 onKeyDown={event => {
-                  if (event.key === 'ArrowRight') {
+                  if (event.key === "ArrowRight") {
                     event.preventDefault();
                     activateTab(tabs.findIndex(item => item.id === tab.id) + 1);
-                  } else if (event.key === 'ArrowLeft') {
+                  } else if (event.key === "ArrowLeft") {
                     event.preventDefault();
                     activateTab(tabs.findIndex(item => item.id === tab.id) - 1);
                   }
@@ -58,7 +57,9 @@ export default function CodeDemo({ options }) {
         role="tabpanel"
       >
         <div className="field is-grouped is-justify-content-flex-end mb-2">
-          <label className="label is-small mr-2" htmlFor="usage-example-language">Language</label>
+          <label className="label is-small mr-2" htmlFor="usage-example-language">
+            Language
+          </label>
           <div className="select is-small">
             <select
               id="usage-example-language"
