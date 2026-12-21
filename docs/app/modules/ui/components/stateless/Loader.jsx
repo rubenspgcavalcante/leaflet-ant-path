@@ -1,5 +1,3 @@
-import React from 'react';
+import React from "react";
 
-export default ({ loading }) => (
-  <div className={`bar-loader ${loading ? 'is-active' : ''}`} />
-);
+export default ({ loading }) => <div className={`bar-loader ${loading ? "is-active" : ""}`} />;

@@ -13,7 +13,7 @@ import "./style/app.css";
 import Header from "./modules/ui/components/containers/Header";
 import Footer from "./modules/ui/components/stateless/Footer";
 import Loader from "./modules/ui/components/containers/Loader";
-import { AppRoutes } from './modules/core/index';
+import { AppRoutes } from "./modules/core/index";
 import { loadRepoInfo } from "./modules/core/actions/github";
 import { setupRoutes } from "./modules/core/actions/routes";
 
@@ -48,5 +48,5 @@ createRoot(rootElement).render(
     <Provider store={store}>
       <App />
     </Provider>
-  </StrictMode>
+  </StrictMode>,
 );

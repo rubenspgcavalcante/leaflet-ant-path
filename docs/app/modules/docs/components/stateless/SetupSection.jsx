@@ -1,8 +1,8 @@
-import DocSection from './DocSection';
-import CodeBlock from './CodeBlock';
+import DocSection from "./DocSection";
+import CodeBlock from "./CodeBlock";
 
 export default function SetupSection({ id, title, variant }) {
-  if (variant === 'react') {
+  if (variant === "react") {
     return (
       <DocSection id={id} title={title}>
         <p>Install the React Leaflet adapter alongside Leaflet Ant Path:</p>
@@ -19,10 +19,11 @@ export default function SetupSection({ id, title, variant }) {
 
   return (
     <DocSection id={id} title={title}>
-      {variant === 'installing' ? (
+      {variant === "installing" ? (
         <>
           <p>
-            Install Leaflet 2 and Leaflet Ant Path with npm. React users can add the adapter shown below:
+            Install Leaflet 2 and Leaflet Ant Path with npm. React users can add the adapter shown
+            below:
           </p>
           <CodeBlock id="installing" language="shell" />
         </>
@@ -35,10 +36,7 @@ export default function SetupSection({ id, title, variant }) {
           <hr />
           <p>Import either API from the package:</p>
           <CodeBlock id="importing" />
-          <p>
-            Leaflet 2 is ESM-only. Leaflet 1 integrations may also use the package's
-            UMD build.
-          </p>
+          <p>Leaflet 2 is ESM-only. Leaflet 1 integrations may also use the package's UMD build.</p>
         </>
       )}
     </DocSection>

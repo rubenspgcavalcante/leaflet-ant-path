@@ -1,3 +1,3 @@
 import options from "./options";
 
-export const reducers = {options};
+export const reducers = { options };

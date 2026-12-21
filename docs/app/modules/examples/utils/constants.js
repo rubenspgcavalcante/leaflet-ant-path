@@ -1,2 +1,2 @@
-export const DRIVING = 'DRIVING';
-export const TRANSIT = 'TRANSIT';
+export const DRIVING = "DRIVING";
+export const TRANSIT = "TRANSIT";

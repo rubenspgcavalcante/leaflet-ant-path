@@ -4,7 +4,7 @@ import { HexAlphaColorPicker, HexColorInput } from "react-colorful";
 export default ({ property, option, display, align = "left", onClick, onBlur, onChange }) => (
   <div
     className={`option-color-picker dropdown ${display ? "is-active" : ""} is-${align}`}
-    onBlur={event => {
+    onBlur={(event) => {
       if (!event.currentTarget.contains(event.relatedTarget)) {
         onBlur();
       }

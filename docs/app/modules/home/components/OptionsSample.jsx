@@ -1,19 +1,19 @@
-import React, { PureComponent } from 'react';
-import { Circle, Polygon, Polyline, Rectangle } from 'leaflet';
+import React, { PureComponent } from "react";
+import { Circle, Polygon, Polyline, Rectangle } from "leaflet";
 
-import Map from 'modules/ui/components/Map';
-import AntPathLayer from 'modules/ui/components/AntPathLayer';
-import { AppRoutesProvider } from 'modules/core/index';
-import Controls from './Controls';
-import CodeDemo from './stateless/CodeDemo';
-import HowToInstall from './stateless/HowToInstall';
-import { POLYLINE } from '../../../utils/vectors.constant';
+import Map from "modules/ui/components/Map";
+import AntPathLayer from "modules/ui/components/AntPathLayer";
+import { AppRoutesProvider } from "modules/core/index";
+import Controls from "./Controls";
+import CodeDemo from "./stateless/CodeDemo";
+import HowToInstall from "./stateless/HowToInstall";
+import { POLYLINE } from "../../../utils/vectors.constant";
 
 const vectorClasses = {
   circle: Circle,
   polygon: Polygon,
   polyline: Polyline,
-  rectangle: Rectangle
+  rectangle: Rectangle,
 };
 
 export default class OptionsSample extends PureComponent {
@@ -33,7 +33,9 @@ export default class OptionsSample extends PureComponent {
               <div>
                 <h1>Route survey</h1>
               </div>
-              <div className="route-key"><span /> Animated path</div>
+              <div className="route-key">
+                <span /> Animated path
+              </div>
             </div>
             <div className="survey-map-frame">
               {latLngs ? (
@@ -44,14 +46,22 @@ export default class OptionsSample extends PureComponent {
                     options={{ ...options, use: vectorClasses[options.use] }}
                   />
                 </Map>
-              ) : <div className="map-loading">Preparing route geometry…</div>}
-              <span aria-hidden="true" className="map-coordinate map-coordinate--top">03° 43′ S</span>
-              <span aria-hidden="true" className="map-coordinate map-coordinate--side">038° 30′ W</span>
+              ) : (
+                <div className="map-loading">Preparing route geometry…</div>
+              )}
+              <span aria-hidden="true" className="map-coordinate map-coordinate--top">
+                03° 43′ S
+              </span>
+              <span aria-hidden="true" className="map-coordinate map-coordinate--side">
+                038° 30′ W
+              </span>
             </div>
             <div className="survey-plate__foot">
               <span>Route geometry · {options.use}</span>
               <span>OpenStreetMap</span>
-              <span className="survey-live"><i /> Animation active</span>
+              <span className="survey-live">
+                <i /> Animation active
+              </span>
             </div>
           </div>
 

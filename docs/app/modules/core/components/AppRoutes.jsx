@@ -1,6 +1,6 @@
-import React from 'react';
-import { Route, Routes } from 'react-router-dom';
-import AsyncComponent from './AsyncComponent';
+import React from "react";
+import { Route, Routes } from "react-router-dom";
+import AsyncComponent from "./AsyncComponent";
 
 export default ({ appRoutes }) => {
   return (
@@ -10,4 +10,4 @@ export default ({ appRoutes }) => {
       ))}
     </Routes>
   );
-}
+};

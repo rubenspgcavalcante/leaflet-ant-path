@@ -2,9 +2,9 @@
  * Define all the app routes here :)
  */
 
-export const HOME = 'HOME';
-export const DOCS = 'DOCS';
-export const EXAMPLES = 'EXAMPLES';
+export const HOME = "HOME";
+export const DOCS = "DOCS";
+export const EXAMPLES = "EXAMPLES";
 
 const route = (path = "") => (path ? `/${path}` : "/");
 const extractComp = ({ Component }) => Component;
@@ -14,9 +14,9 @@ const extractComp = ({ Component }) => Component;
  * @type {{id: string, label: string, path:string, component: React.Component, exact?: boolean}[]}
  */
 export const routes = [
-  { id: 'home', path: route(), label: 'Home', exact: true, component: HOME },
-  { id: 'documentation', path: route("documentation"), label: 'Documentation', component: DOCS },
-  { id: 'examples', path: route("examples"), label: 'Examples', component: EXAMPLES }
+  { id: "home", path: route(), label: "Home", exact: true, component: HOME },
+  { id: "documentation", path: route("documentation"), label: "Documentation", component: DOCS },
+  { id: "examples", path: route("examples"), label: "Examples", component: EXAMPLES },
 ];
 
 /**
@@ -26,5 +26,5 @@ export const routes = [
 export const componentLoader = new Map([
   [HOME, () => import("modules/home/index").then(extractComp)],
   [DOCS, () => import("modules/docs/index").then(extractComp)],
-  [EXAMPLES, () => import("modules/examples/index").then(extractComp)]
+  [EXAMPLES, () => import("modules/examples/index").then(extractComp)],
 ]);

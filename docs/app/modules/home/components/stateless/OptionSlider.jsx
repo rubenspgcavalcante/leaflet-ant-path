@@ -20,7 +20,7 @@ OptionsSlider.propTypes = {
   option: number.isRequired,
   min: number.isRequired,
   max: number.isRequired,
-  onOptionChange: func.isRequired
+  onOptionChange: func.isRequired,
 };
 
 export default OptionsSlider;

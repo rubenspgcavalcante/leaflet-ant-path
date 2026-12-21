@@ -10,7 +10,7 @@ const vectorLabels = {
   [vectors.POLYLINE]: "Polyline",
   [vectors.POLYGON]: "Polygon",
   [vectors.RECTANGLE]: "Rectangle",
-  [vectors.CIRCLE]: "Circle"
+  [vectors.CIRCLE]: "Circle",
 };
 
 const ToggleOptions = ({ options, onChange }) => (
@@ -20,7 +20,7 @@ const ToggleOptions = ({ options, onChange }) => (
         <input
           type="checkbox"
           checked={options.paused}
-          onChange={ev => onChange({ paused: ev.target.checked })}
+          onChange={(ev) => onChange({ paused: ev.target.checked })}
         />
         <small>
           <b>paused</b>
@@ -32,7 +32,7 @@ const ToggleOptions = ({ options, onChange }) => (
         <input
           type="checkbox"
           checked={options.reverse}
-          onChange={ev => onChange({ reverse: ev.target.checked })}
+          onChange={(ev) => onChange({ reverse: ev.target.checked })}
         />
         <small>
           <b>reverse</b>
@@ -44,7 +44,7 @@ const ToggleOptions = ({ options, onChange }) => (
         <input
           type="checkbox"
           checked={options.hardwareAcceleration}
-          onChange={ev => onChange({ hardwareAcceleration: ev.target.checked })}
+          onChange={(ev) => onChange({ hardwareAcceleration: ev.target.checked })}
         />
         <small>
           <b>hardwareAcceleration</b>
@@ -58,10 +58,10 @@ export default class Controls extends PureComponent {
   static propTypes = {
     updateOptions: func.isRequired,
     loadVector: func.isRequired,
-    onReset: func.isRequired
+    onReset: func.isRequired,
   };
 
-  delayedChange = throttle(options => {
+  delayedChange = throttle((options) => {
     this.props.updateOptions(options);
   }, 50);
 
@@ -69,7 +69,7 @@ export default class Controls extends PureComponent {
     super(props);
     this.state = {
       showColorPicker: false,
-      showPulseColorPicker: false
+      showPulseColorPicker: false,
     };
   }
 
@@ -81,14 +81,14 @@ export default class Controls extends PureComponent {
 
   toggleDropdown(id) {
     if (id === "color") {
-      this.setState(prev => ({
+      this.setState((prev) => ({
         showColorPicker: !prev.showColorPicker,
-        showPulseColorPicker: false
+        showPulseColorPicker: false,
       }));
     } else if (id === "pulseColor") {
-      this.setState(prev => ({
+      this.setState((prev) => ({
         showColorPicker: false,
-        showPulseColorPicker: !prev.showPulseColorPicker
+        showPulseColorPicker: !prev.showPulseColorPicker,
       }));
     }
   }
@@ -119,7 +119,7 @@ export default class Controls extends PureComponent {
             <div className="select is-rounded">
               <select
                 value={options.use}
-                onChange={ev => {
+                onChange={(ev) => {
                   const use = ev.target.value;
                   if (use === vectors.CIRCLE) {
                     this.props.updateOptions({ ...options, use, radius: 300 });
@@ -130,7 +130,7 @@ export default class Controls extends PureComponent {
                   this.props.loadVector(use);
                 }}
               >
-                {Object.values(vectors).map(vector => (
+                {Object.values(vectors).map((vector) => (
                   <option key={vector} value={vector}>
                     {vectorLabels[vector]}
                   </option>
@@ -145,7 +145,7 @@ export default class Controls extends PureComponent {
 
         <OptionSlider
           property="delay"
-          onOptionChange={delay => delayedChange({ delay })}
+          onOptionChange={(delay) => delayedChange({ delay })}
           min={1}
           max={800}
           option={options.delay}
@@ -153,7 +153,7 @@ export default class Controls extends PureComponent {
 
         <OptionSlider
           property="weight"
-          onOptionChange={weight => delayedChange({ weight })}
+          onOptionChange={(weight) => delayedChange({ weight })}
           min={1}
           max={20}
           option={options.weight}
@@ -162,7 +162,7 @@ export default class Controls extends PureComponent {
         {options.use === vectors.CIRCLE ? (
           <OptionSlider
             property="radius"
-            onOptionChange={radius => delayedChange({ radius })}
+            onOptionChange={(radius) => delayedChange({ radius })}
             min={100}
             max={800}
             option={options.radius}
@@ -173,7 +173,7 @@ export default class Controls extends PureComponent {
           <div className="column is-6">
             <OptionSlider
               property="dashArray[0]"
-              onOptionChange={dashArrayX =>
+              onOptionChange={(dashArrayX) =>
                 delayedChange({ dashArray: [dashArrayX, options.dashArray[1]] })
               }
               min={1}
@@ -185,7 +185,7 @@ export default class Controls extends PureComponent {
           <div className="column is-6">
             <OptionSlider
               property="dashArray[1]"
-              onOptionChange={dashArrayY =>
+              onOptionChange={(dashArrayY) =>
                 delayedChange({ dashArray: [options.dashArray[0], dashArrayY] })
               }
               min={1}
@@ -202,7 +202,7 @@ export default class Controls extends PureComponent {
               display={showColorPicker}
               property="color"
               option={options.color}
-              onChange={color => this.props.updateOptions({ color })}
+              onChange={(color) => this.props.updateOptions({ color })}
             />
           </div>
           <div className="column is-centered is-6">
@@ -213,7 +213,7 @@ export default class Controls extends PureComponent {
               option={options.pulseColor}
               align="right"
               onBlur={() => this.closeDropdown("pulseColor")}
-              onChange={pulseColor => this.props.updateOptions({ pulseColor })}
+              onChange={(pulseColor) => this.props.updateOptions({ pulseColor })}
             />
           </div>
         </div>

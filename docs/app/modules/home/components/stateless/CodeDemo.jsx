@@ -6,12 +6,12 @@ export default function CodeDemo({ options }) {
   const [language, setLanguage] = useState("typescript");
   const tabs = [
     { id: "esm", label: "Leaflet 2 ESM", snippet: "es6" },
-    { id: "react", label: "React Leaflet", snippet: "reactExample" }
+    { id: "react", label: "React Leaflet", snippet: "reactExample" },
   ];
-  const activeSnippet = tabs.find(tab => tab.id === activeTab)?.snippet ?? "es6";
+  const activeSnippet = tabs.find((tab) => tab.id === activeTab)?.snippet ?? "es6";
   const codeLanguage =
     activeTab === "react" ? (language === "typescript" ? "tsx" : "jsx") : language;
-  const activateTab = index => {
+  const activateTab = (index) => {
     const nextTab = tabs[(index + tabs.length) % tabs.length];
     setActiveTab(nextTab.id);
     document.getElementById(`usage-example-tab-${nextTab.id}`)?.focus();
@@ -21,24 +21,24 @@ export default function CodeDemo({ options }) {
     <div>
       <div className="tabs is-centered is-boxed" role="tablist" aria-label="Usage example">
         <ul>
-          {tabs.map(tab => (
+          {tabs.map((tab) => (
             <li className={activeTab === tab.id ? "is-active" : ""} key={tab.id}>
               <a
                 aria-controls="usage-example-panel"
                 aria-selected={activeTab === tab.id}
                 href="#usage-example-panel"
                 id={`usage-example-tab-${tab.id}`}
-                onClick={event => {
+                onClick={(event) => {
                   event.preventDefault();
                   setActiveTab(tab.id);
                 }}
-                onKeyDown={event => {
+                onKeyDown={(event) => {
                   if (event.key === "ArrowRight") {
                     event.preventDefault();
-                    activateTab(tabs.findIndex(item => item.id === tab.id) + 1);
+                    activateTab(tabs.findIndex((item) => item.id === tab.id) + 1);
                   } else if (event.key === "ArrowLeft") {
                     event.preventDefault();
-                    activateTab(tabs.findIndex(item => item.id === tab.id) - 1);
+                    activateTab(tabs.findIndex((item) => item.id === tab.id) - 1);
                   }
                 }}
                 role="tab"
@@ -63,7 +63,7 @@ export default function CodeDemo({ options }) {
           <div className="select is-small">
             <select
               id="usage-example-language"
-              onChange={event => setLanguage(event.target.value)}
+              onChange={(event) => setLanguage(event.target.value)}
               value={language}
             >
               <option value="typescript">TypeScript</option>

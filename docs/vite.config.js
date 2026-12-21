@@ -28,21 +28,21 @@ export default defineConfig(({ command }) => ({
           }
           next();
         });
-      }
-    }
+      },
+    },
   ],
   resolve: {
     alias: {
       modules: `${appDirectory}/modules`,
-      utils: `${appDirectory}/utils`
-    }
+      utils: `${appDirectory}/utils`,
+    },
   },
   publicDir: false,
   build: {
     outDir: "build",
     sourcemap: true,
     rollupOptions: {
-      input: fileURLToPath(new URL("./app.html", import.meta.url))
-    }
-  }
+      input: fileURLToPath(new URL("./app.html", import.meta.url)),
+    },
+  },
 }));

@@ -4,6 +4,7 @@
 .idea/
 node_modules/
 build/
+assets/
 coverage/
 coverage-report/
 karma/

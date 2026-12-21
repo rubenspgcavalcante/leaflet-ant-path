@@ -1,13 +1,13 @@
-import { connect } from 'react-redux';
-import FasterOption from '../FasterOption';
+import { connect } from "react-redux";
+import FasterOption from "../FasterOption";
 import { loadRoute } from "modules/core/actions/demo";
 
 const mapStateToProps = ({ routes }) => ({
-  routes
+  routes,
 });
 
 const mapDispatchToProps = (dispatch) => ({
-  loadRoute: (routeName) => dispatch(loadRoute(routeName))
+  loadRoute: (routeName) => dispatch(loadRoute(routeName)),
 });
 
 export default connect(mapStateToProps, mapDispatchToProps)(FasterOption);

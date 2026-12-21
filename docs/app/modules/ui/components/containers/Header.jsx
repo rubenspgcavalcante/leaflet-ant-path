@@ -1,8 +1,8 @@
-import { connect } from 'react-redux';
-import Header from '../stateless/Header';
+import { connect } from "react-redux";
+import Header from "../stateless/Header";
 
 const mapStateToProps = ({ repository }) => ({
-  repository
+  repository,
 });
 
 export default connect(mapStateToProps)(Header);

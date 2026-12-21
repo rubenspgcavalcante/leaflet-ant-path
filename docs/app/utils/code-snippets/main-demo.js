@@ -2,7 +2,7 @@ const vectorClasses = new Map([
   ["circle", "Circle"],
   ["polygon", "Polygon"],
   ["polyline", "Polyline"],
-  ["rectangle", "Rectangle"]
+  ["rectangle", "Rectangle"],
 ]);
 
 const formatOptions = (options, indentation = 2) => {

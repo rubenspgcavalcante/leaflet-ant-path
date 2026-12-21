@@ -1,20 +1,20 @@
-import React, { PureComponent } from 'react';
+import React, { PureComponent } from "react";
 
-import MapView from 'modules/ui/components/Map';
-import AntPathLayer from 'modules/ui/components/AntPathLayer';
-import Card from 'modules/ui/components/stateless/Card';
+import MapView from "modules/ui/components/Map";
+import AntPathLayer from "modules/ui/components/AntPathLayer";
+import Card from "modules/ui/components/stateless/Card";
 import { DRIVING, TRANSIT } from "../utils/constants";
 
 const route = (type) => `berlin-postdam_${type}`;
 
 const colors = new Map([
   [DRIVING, "red"],
-  [TRANSIT, "purple"]
+  [TRANSIT, "purple"],
 ]);
 
 const pathsOpts = new Map([
   [route(DRIVING), { color: colors.get(DRIVING), delay: 800 }],
-  [route(TRANSIT), { color: colors.get(TRANSIT), delay: 300 }]
+  [route(TRANSIT), { color: colors.get(TRANSIT), delay: 300 }],
 ]);
 
 export default class FasterOption extends PureComponent {
@@ -24,7 +24,7 @@ export default class FasterOption extends PureComponent {
   }
 
   componentDidMount() {
-    [DRIVING, TRANSIT].forEach(type => this.props.loadRoute(route(type)));
+    [DRIVING, TRANSIT].forEach((type) => this.props.loadRoute(route(type)));
   }
 
   render() {
@@ -40,23 +40,33 @@ export default class FasterOption extends PureComponent {
     }
 
     return (
-      <Card title="Defining the faster route: car vs. public transport" >
-        {latLngs ?
-          <MapView latLngBounds={latLngs} >
-            {routeEntries.map(([routeName, positions]) =>
-              <AntPathLayer key={routeName} positions={positions} options={pathsOpts.get(routeName)} />
-            )}
-          </MapView > :
-          null}
-        <div className="trip-type is-pulled-right" >
-          <small style={{ color: colors.get(DRIVING) }} >
-            <span className="icon is-small" ><i className="fa fa-car" /></span > Car
-          </small >
-          <small style={{ color: colors.get(TRANSIT) }} >
-            <span className="icon is-small" ><i className="fa fa-train" /></span > Public Transport
-          </small >
-        </div >
-      </Card >
-    )
+      <Card title="Defining the faster route: car vs. public transport">
+        {latLngs ? (
+          <MapView latLngBounds={latLngs}>
+            {routeEntries.map(([routeName, positions]) => (
+              <AntPathLayer
+                key={routeName}
+                positions={positions}
+                options={pathsOpts.get(routeName)}
+              />
+            ))}
+          </MapView>
+        ) : null}
+        <div className="trip-type is-pulled-right">
+          <small style={{ color: colors.get(DRIVING) }}>
+            <span className="icon is-small">
+              <i className="fa fa-car" />
+            </span>{" "}
+            Car
+          </small>
+          <small style={{ color: colors.get(TRANSIT) }}>
+            <span className="icon is-small">
+              <i className="fa fa-train" />
+            </span>{" "}
+            Public Transport
+          </small>
+        </div>
+      </Card>
+    );
   }
 }

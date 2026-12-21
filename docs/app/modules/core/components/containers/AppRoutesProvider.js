@@ -1,5 +1,5 @@
-import { connect } from 'react-redux';
-import AppRoutesProvider from '../AppRoutesProvider';
+import { connect } from "react-redux";
+import AppRoutesProvider from "../AppRoutesProvider";
 
 const mapStateToProps = ({ appRoutes }) => ({ appRoutes });
 
