@@ -1,1 +1,1 @@
-export {default as Component} from './components/containers/OptionsSample';
+export { default as Component } from "./components/containers/OptionsSample";

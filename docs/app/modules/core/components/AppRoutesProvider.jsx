@@ -1,4 +1,4 @@
-import React, { Children, cloneElement } from 'react';
+import React, { Children, cloneElement } from "react";
 import { getRoute } from "../utils/app";
 
 export default ({ appRoutes, children }) => {
@@ -8,9 +8,5 @@ export default ({ appRoutes, children }) => {
   const child = Children.only(children);
   const childWithRoutes = cloneElement(child, { appRoutes, getRoute });
 
-  return (
-    <div className="routes-provider" >
-      {childWithRoutes}
-    </div >
-  );
-}
+  return <div className="routes-provider">{childWithRoutes}</div>;
+};

@@ -6,16 +6,13 @@ import { loadVector } from "modules/core/actions/demo";
 
 const mapStateToProps = ({ vectors, options }) => ({
   vectors,
-  options
+  options,
 });
 
 const mapDispatchToProps = {
   loadVector,
   updateOptions,
-  resetOptions
+  resetOptions,
 };
 
-export default connect(
-  mapStateToProps,
-  mapDispatchToProps
-)(OptionsSample);
+export default connect(mapStateToProps, mapDispatchToProps)(OptionsSample);

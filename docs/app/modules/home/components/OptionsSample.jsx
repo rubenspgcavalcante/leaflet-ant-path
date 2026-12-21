@@ -9,16 +9,11 @@ import CodeDemo from "./stateless/CodeDemo";
 import HowToInstall from "./stateless/HowToInstall";
 import { POLYLINE } from "../../../utils/vectors.constant";
 
-const bounds = [
-  { lat: -3.6436221426376605, lng: -38.44036247786476 },
-  { lat: -3.809803653916078, lng: -38.60689613762902 }
-];
-
 const vectorClasses = {
   circle: Circle,
   polygon: Polygon,
   polyline: Polyline,
-  rectangle: Rectangle
+  rectangle: Rectangle,
 };
 
 export default class OptionsSample extends PureComponent {
@@ -27,69 +22,74 @@ export default class OptionsSample extends PureComponent {
   }
 
   render() {
-    const {
-      vectors,
-      options,
-      updateOptions,
-      loadVector,
-      resetOptions
-    } = this.props;
-
+    const { vectors, options, updateOptions, loadVector, resetOptions } = this.props;
     const latLngs = vectors[options.use] || null;
 
     return (
-      <div className="options-sample">
-        <div className="columns">
-          <div className="column is-8">
-            <div className="box">
+      <main className="route-atlas">
+        <section aria-label="Interactive route survey" className="survey-board">
+          <div className="survey-plate">
+            <div className="survey-plate__head">
+              <div>
+                <h1>Route survey</h1>
+              </div>
+              <div className="route-key">
+                <span /> Animated path
+              </div>
+            </div>
+            <div className="survey-map-frame">
               {latLngs ? (
-                <Map latLngBounds={bounds}>
+                <Map latLngBounds={latLngs}>
                   <AntPathLayer
                     key={options.use}
                     positions={latLngs}
                     options={{ ...options, use: vectorClasses[options.use] }}
                   />
                 </Map>
-              ) : null}
+              ) : (
+                <div className="map-loading">Preparing route geometry…</div>
+              )}
+              <span aria-hidden="true" className="map-coordinate map-coordinate--top">
+                03° 43′ S
+              </span>
+              <span aria-hidden="true" className="map-coordinate map-coordinate--side">
+                038° 30′ W
+              </span>
+            </div>
+            <div className="survey-plate__foot">
+              <span>Route geometry · {options.use}</span>
+              <span>OpenStreetMap</span>
+              <span className="survey-live">
+                <i /> Animation active
+              </span>
             </div>
           </div>
-          <div className="column is-4">
-            <div className="columns">
-              <div className="container">
-                <div className="column is-12">
-                  <div className="box">
-                    <Controls
-                      options={options}
-                      loadVector={loadVector}
-                      updateOptions={updateOptions}
-                      onReset={resetOptions}
-                    />
-                  </div>
-                </div>
 
-                <div className="column is-12">
-                  <div className="box">
-                    <AppRoutesProvider>
-                      <HowToInstall />
-                    </AppRoutesProvider>
-                  </div>
-                </div>
-              </div>
+          <aside aria-label="Route instruments" className="instrument-panel">
+            <Controls
+              onReset={resetOptions}
+              options={options}
+              loadVector={loadVector}
+              updateOptions={updateOptions}
+            />
+            <div className="instrument-install">
+              <AppRoutesProvider>
+                <HowToInstall />
+              </AppRoutesProvider>
             </div>
-          </div>
-        </div>
-        <div className="columns">
-          <div className="column is-12">
-            <div className="box">
-              <h1>
-                <i className="fa fa-info-circle" /> Check the above example
-                code:
-              </h1>
-              <CodeDemo options={options} />
+          </aside>
+        </section>
+
+        <section aria-labelledby="usage-heading" className="usage-section">
+          <div className="section-heading">
+            <div>
+              <h2 id="usage-heading">Use this route in your project</h2>
             </div>
+            <p>Change an instrument above to update the example.</p>
           </div>
-        </div>
-      </div>
+          <CodeDemo options={options} />
+        </section>
+      </main>
     );
   }
 }

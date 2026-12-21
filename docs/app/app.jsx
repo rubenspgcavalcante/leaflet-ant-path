@@ -13,7 +13,7 @@ import "./style/app.css";
 import Header from "./modules/ui/components/containers/Header";
 import Footer from "./modules/ui/components/stateless/Footer";
 import Loader from "./modules/ui/components/containers/Loader";
-import { AppRoutes } from './modules/core/index';
+import { AppRoutes } from "./modules/core/index";
 import { loadRepoInfo } from "./modules/core/actions/github";
 import { setupRoutes } from "./modules/core/actions/routes";
 
@@ -29,11 +29,11 @@ const App = connect(mapStateToProps)(({ appRoutes }) => (
     <div id="react-app">
       <Header />
       <Loader />
-      <div className="section">
+      <div className="app-content">
         <AppRoutes appRoutes={appRoutes} />
-      </div >
+      </div>
       <Footer />
-    </div >
+    </div>
   </BrowserRouter>
 ));
 
@@ -48,5 +48,5 @@ createRoot(rootElement).render(
     <Provider store={store}>
       <App />
     </Provider>
-  </StrictMode>
+  </StrictMode>,
 );

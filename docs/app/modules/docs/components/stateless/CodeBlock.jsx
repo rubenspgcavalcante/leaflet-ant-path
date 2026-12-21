@@ -1,4 +1,4 @@
-import CodeSnippet from 'modules/ui/components/stateless/CodeSnippet';
+import CodeSnippet from "modules/ui/components/stateless/CodeSnippet";
 
 export default function CodeBlock({ id, language, children }) {
   return (

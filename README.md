@@ -1,13 +1,27 @@
-# Leaflet Ant Path monorepo
+# Leaflet Ant Path
 
-This repository contains the Leaflet plugin, its React Leaflet adapter, and the
-interactive demo and documentation site.
+<p align="center">
+  <img src="assets/ant-path-logo.png" alt="Leaflet Ant Path logo" width="420" />
+</p>
 
-| Workspace | npm package | Purpose |
-| --- | --- | --- |
-| `packages/leaflet-ant-path` | [`leaflet-ant-path`](https://www.npmjs.com/package/leaflet-ant-path) | Leaflet animated path layer |
-| `packages/react-leaflet-ant-path` | [`react-leaflet-ant-path`](https://www.npmjs.com/package/react-leaflet-ant-path) | React Leaflet component wrapping the layer |
-| `docs` | private | Demo and documentation site |
+<p align="center">
+  <a href="https://rubenspgcavalcante.github.io/leaflet-ant-path"><strong>Open the interactive demo →</strong></a>
+</p>
+
+<p align="center">
+  <a href="https://rubenspgcavalcante.github.io/leaflet-ant-path">
+    <img src="assets/ant-path-demo.gif" alt="Animated ant path example; open the live demo" width="480" />
+  </a>
+</p>
+
+Leaflet Ant Path animates paths on Leaflet maps. This repository contains the
+Leaflet plugin, its React Leaflet adapter, and the interactive demo and docs.
+
+| Workspace | npm package |
+| --- | --- |
+| [`packages/leaflet-ant-path`](https://github.com/rubenspgcavalcante/leaflet-ant-path/tree/master/packages/leaflet-ant-path) | [![leaflet-ant-path npm version](https://img.shields.io/npm/v/leaflet-ant-path)](https://www.npmjs.com/package/leaflet-ant-path) |
+| [`packages/react-leaflet-ant-path`](https://github.com/rubenspgcavalcante/leaflet-ant-path/tree/master/packages/react-leaflet-ant-path) | [![react-leaflet-ant-path npm version](https://img.shields.io/npm/v/react-leaflet-ant-path)](https://www.npmjs.com/package/react-leaflet-ant-path) |
+| [`docs`](https://github.com/rubenspgcavalcante/leaflet-ant-path/tree/master/docs) | Private demo and documentation site |
 
 The root uses Yarn Classic workspaces. Install dependencies and run the checks
 from the repository root:
@@ -47,8 +61,8 @@ export function RouteMap({ positions }) {
 }
 ```
 
-The demo at [rubenspgcavalcante.github.io/leaflet-ant-path](https://rubenspgcavalcante.github.io/leaflet-ant-path)
-uses the workspace React adapter.
+The [live demo](https://rubenspgcavalcante.github.io/leaflet-ant-path) includes
+examples for both the ESM library and React Leaflet adapter.
 
 See the package guides in [`packages/leaflet-ant-path/README.md`](packages/leaflet-ant-path/README.md)
 and [`packages/react-leaflet-ant-path/README.md`](packages/react-leaflet-ant-path/README.md).

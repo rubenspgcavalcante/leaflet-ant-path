@@ -6,8 +6,8 @@ const addRoute = (state = {}, action) => {
     case ROUTE_LOADED:
       return {
         ...state,
-        [name]: path
-      }
+        [name]: path,
+      };
   }
   return state;
 };
@@ -17,14 +17,14 @@ export default (state = { loading: false, data: {} }, action) => {
     case LOAD_ROUTE:
       return {
         ...state,
-        loading: true
+        loading: true,
       };
     case ROUTE_LOADED:
       return {
         ...state,
         loading: false,
-        data: addRoute(state.data, action)
-      }
+        data: addRoute(state.data, action),
+      };
   }
 
   return state;

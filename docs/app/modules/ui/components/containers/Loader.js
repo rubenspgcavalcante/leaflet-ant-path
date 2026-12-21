@@ -1,5 +1,5 @@
-import { connect } from 'react-redux';
-import Loader from '../stateless/Loader';
+import { connect } from "react-redux";
+import Loader from "../stateless/Loader";
 
 const mapStateToProps = ({ loading }) => ({ loading });
 

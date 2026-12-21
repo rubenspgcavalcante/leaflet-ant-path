@@ -3,18 +3,12 @@
     {
       "geocoder_status": "OK",
       "place_id": "ChIJAVkDPzdOqEcRcDteW0YgIQQ",
-      "types": [
-        "locality",
-        "political"
-      ]
+      "types": ["locality", "political"]
     },
     {
       "geocoder_status": "OK",
       "place_id": "ChIJt9Y6hM31qEcRm-yqC5j4ZcU",
-      "types": [
-        "locality",
-        "political"
-      ]
+      "types": ["locality", "political"]
     }
   ],
   "routes": [

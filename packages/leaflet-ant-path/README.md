@@ -1,13 +1,15 @@
 # Leaflet Ant Path
 ![leaflet-ant-path logo](https://raw.githubusercontent.com/rubenspgcavalcante/leaflet-ant-path/master/assets/ant-path-logo.png)
 
+**[Open the live demo](https://rubenspgcavalcante.github.io/leaflet-ant-path) to
+see the animated paths and React Leaflet example.**
+
 [![CI](https://github.com/rubenspgcavalcante/leaflet-ant-path/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/rubenspgcavalcante/leaflet-ant-path/actions/workflows/ci.yml)
 [![NPM Downloads](https://img.shields.io/npm/dt/leaflet-ant-path.svg)](https://www.npmjs.com/package/leaflet-ant-path)
 [![Codacy Badge](https://app.codacy.com/project/badge/Grade/93330b8ef49b409e86ccf3b4c98dd72f)](https://app.codacy.com/gh/rubenspgcavalcante/leaflet-ant-path/dashboard?utm_source=gh&utm_medium=referral&utm_content=&utm_campaign=Badge_grade)
-[![npm version](https://badge.fury.io/js/leaflet-ant-path.svg)](https://badge.fury.io/js/leaflet-ant-path)
+[![leaflet-ant-path npm version](https://img.shields.io/npm/v/leaflet-ant-path)](https://www.npmjs.com/package/leaflet-ant-path)
 
 ## *Creates a leaflet polyline with a 'ant-path' animated flux*
-[Live demo here](http://rubenspgcavalcante.github.io/leaflet-ant-path)  
 [![example of the animation](https://raw.githubusercontent.com/rubenspgcavalcante/leaflet-ant-path/master/assets/ant-path-demo.gif)](https://rubenspgcavalcante.github.io/leaflet-ant-path)
 
 ## Installing

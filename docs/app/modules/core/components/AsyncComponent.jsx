@@ -22,10 +22,10 @@ export default function AsyncComponent({ component }) {
     }
 
     loadComponent()
-      .then(LoadedComponent => {
+      .then((LoadedComponent) => {
         if (mounted) setComponent(() => LoadedComponent);
       })
-      .catch(loadError => {
+      .catch((loadError) => {
         console.error(`Failed to load the ${component} app section.`, loadError);
         if (mounted) setError(loadError);
       })

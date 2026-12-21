@@ -6,15 +6,15 @@ const defaultOptions = {
   delay: 400,
   dashArray: [10, 20],
   weight: 5,
-  color: '#0000FF',
-  pulseColor: '#FFFFFF',
+  opacity: 0.9,
+  color: "#287A10CC",
+  pulseColor: "#FFFFFF",
   paused: false,
   reverse: false,
-  hardwareAccelerated: true
+  hardwareAccelerated: true,
 };
 
 export default (state = defaultOptions, { type, payload }) => {
-
   switch (type) {
     case UPDATE_OPTIONS:
       return { ...state, ...payload };
@@ -24,4 +24,4 @@ export default (state = defaultOptions, { type, payload }) => {
   }
 
   return state;
-}
+};

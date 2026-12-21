@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-21T00:00:00Z",
+  "title": "Design System: Leaflet Ant Path",
+  "extensions": {
+    "colorMeta": {
+      "primary": { "role": "primary", "displayName": "Logo Green", "canonical": "#62d900", "tonalRamp": ["#102600", "#1d4700", "#2b6800", "#398900", "#47aa00", "#55c300", "#62d900", "#e4ffc8"] },
+      "field": { "role": "neutral", "displayName": "Field", "canonical": "#e9eee7", "dark": "#101914", "tonalRamp": ["#101914", "#1b2820", "#2a382e", "#435548", "#788b7a", "#aebcaf", "#d2dbd0", "#e9eee7"] },
+      "paper": { "role": "neutral", "displayName": "Paper", "canonical": "#f7f9f4", "dark": "#17231b", "tonalRamp": ["#17231b", "#26352a", "#435548", "#788b7a", "#aebcaf", "#d2dbd0", "#e9eee7", "#f7f9f4"] },
+      "paper-raised": { "role": "neutral", "displayName": "Raised Paper", "canonical": "#ffffff", "dark": "#1d2b21", "tonalRamp": ["#1d2b21", "#29382d", "#435548", "#788b7a", "#aebcaf", "#d2dbd0", "#e9eee7", "#ffffff"] },
+      "ink": { "role": "neutral", "displayName": "Ink", "canonical": "#1a271e", "dark": "#ecf3e9", "tonalRamp": ["#1a271e", "#26362a", "#435548", "#58685c", "#788b7a", "#aebcaf", "#d2dbd0", "#ecf3e9"] },
+      "muted": { "role": "neutral", "displayName": "Muted Ink", "canonical": "#58685c", "dark": "#b1c1b2", "tonalRamp": ["#26362a", "#435548", "#58685c", "#788b7a", "#aebcaf", "#c3cec3", "#d2dbd0", "#b1c1b2"] },
+      "rule": { "role": "neutral", "displayName": "Rule", "canonical": "#aebcaf", "dark": "#435548", "tonalRamp": ["#1d2b21", "#26362a", "#435548", "#58685c", "#788b7a", "#aebcaf", "#d2dbd0", "#e9eee7"] },
+      "rule-strong": { "role": "neutral", "displayName": "Strong Rule", "canonical": "#788b7a", "dark": "#728976", "tonalRamp": ["#1d2b21", "#26362a", "#435548", "#58685c", "#728976", "#aebcaf", "#d2dbd0", "#ecf3e9"] },
+      "route": { "role": "primary", "displayName": "Route Green", "canonical": "#287a10", "dark": "#6ae531", "tonalRamp": ["#102b06", "#19450a", "#225c0d", "#287a10", "#3d9d17", "#51bd22", "#6ae531", "#d5ffb8"] },
+      "focus": { "role": "focus", "displayName": "Focus Blue", "canonical": "#2269ab", "dark": "#8bc7ff", "tonalRamp": ["#10263b", "#153b5b", "#1b507f", "#2269ab", "#4286c2", "#70a9d7", "#a1c7e8", "#d5e8f7"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Atlas Display", "purpose": "Large documentation and examples headings; local Barlow Condensed WOFF2 with SIL OFL license in docs/app/fonts/OFL.txt." },
+      "headline": { "displayName": "Survey Headline", "purpose": "Route survey title, using the self-hosted Barlow Condensed family." },
+      "body": { "displayName": "System UI", "purpose": "Readable body copy and controls." }
+    },
+    "shadows": [
+      { "name": "mobile-menu", "value": "0 14px 22px rgb(18 29 21 / 14%)", "purpose": "Mobile navigation dropdown." },
+      { "name": "color-picker", "value": "0 12px 30px rgb(16 25 20 / 18%)", "purpose": "Open color picker dropdown." }
+    ],
+    "motion": [
+      { "name": "survey-loading", "value": "1.1s cubic-bezier(.4, 0, .2, 1)", "purpose": "Top loading indicator; reduced-motion media query suppresses continuous animation." },
+      { "name": "theme-tiles", "value": ".25s ease", "purpose": "Map tile theme filter transition." }
+    ],
+    "breakpoints": [
+      { "name": "compact-navigation-and-rail", "value": "1050px" },
+      { "name": "stacked-layout", "value": "760px" },
+      { "name": "small-phone", "value": "440px" }
+    ]
+  },
+  "components": [
+    { "name": "Route Survey Plate", "kind": "custom", "description": "Outlined field plate containing the dominant live map and route key.", "html": "<section class=\"ds-plate\"><header><h1>Route survey</h1><span>Animated path</span></header><div class=\"ds-map\">Map and animated route</div><footer>Route geometry · polyline</footer></section>", "css": ".ds-plate { border: 1px solid #788b7a; background: #f7f9f4; padding: 12px; color: #1a271e; } .ds-plate header { display: flex; align-items: center; justify-content: space-between; min-height: 67px; } .ds-plate h1 { font: 700 2rem/1.05 'Barlow Condensed', sans-serif; } .ds-map { min-height: 440px; border: 1px solid #aebcaf; background-color: #d4ddcf; background-image: linear-gradient(rgb(51 81 55 / 9%) 1px, transparent 1px), linear-gradient(90deg, rgb(51 81 55 / 9%) 1px, transparent 1px); background-size: 88px 88px; }" },
+    { "name": "Instrument Panel", "kind": "custom", "description": "Compact outlined route settings rail.", "html": "<aside class=\"ds-instruments\"><h2>Instruments</h2><button type=\"button\">Reset</button><label>Path type<select><option>Polyline</option></select></label></aside>", "css": ".ds-instruments { border: 1px solid #788b7a; background: #f7f9f4; padding: 18px; color: #1a271e; } .ds-instruments h2 { font: 700 1.45rem/1.1 'Barlow Condensed', sans-serif; border-bottom: 1px solid #aebcaf; padding-bottom: 14px; } .ds-instruments button, .ds-instruments select { min-height: 40px; border: 1px solid #788b7a; border-radius: 2px; background: #fff; color: #1a271e; padding: 0 12px; } .ds-instruments button:hover, .ds-instruments select:hover { border-color: #287a10; } .ds-instruments button:focus-visible, .ds-instruments select:focus-visible { outline: 3px solid #2269ab; outline-offset: 3px; } .ds-instruments button:active { background: #dcebd2; }" },
+    { "name": "Chart Navigation", "kind": "nav", "description": "Header chart index with active route rule.", "html": "<nav class=\"ds-nav\"><a class=\"ds-active\" href=\"#\">Demo</a><a href=\"#\">Docs</a><button type=\"button\">Theme</button></nav>", "css": ".ds-nav { display: flex; min-height: 64px; align-items: center; gap: 12px; border-bottom: 1px solid #aebcaf; background: #e9eee7; } .ds-nav a { padding: 12px 15px; color: #58685c; text-decoration: none; border-bottom: 3px solid transparent; } .ds-nav a:hover, .ds-nav a:focus-visible { color: #1a271e; } .ds-nav .ds-active { color: #1a271e; border-bottom-color: #287a10; } .ds-nav button { min-height: 40px; border: 1px solid #788b7a; border-radius: 3px; background: #f7f9f4; color: #1a271e; } .ds-nav button:focus-visible { outline: 3px solid #2269ab; outline-offset: 3px; } .ds-nav button:active { background: #dcebd2; }" },
+    { "name": "Route Select", "kind": "input", "description": "Geometry selector in raised paper.", "html": "<label class=\"ds-select-label\">Path type<select class=\"ds-select\"><option>Polyline</option><option>Polygon</option></select></label>", "css": ".ds-select-label { display: grid; gap: 6px; color: #1a271e; font: 600 .76rem/1.4 system-ui, sans-serif; } .ds-select { height: 40px; border: 1px solid #788b7a; border-radius: 2px; background: #fff; color: #1a271e; padding: 0 12px; } .ds-select:hover { border-color: #287a10; } .ds-select:focus-visible { outline: 3px solid #2269ab; outline-offset: 3px; } .ds-select:active { background: #f7f9f4; }" },
+    { "name": "Route Key", "kind": "chip", "description": "Compact key explaining the animated dashed route.", "html": "<span class=\"ds-route-key\"><i></i> Animated path</span>", "css": ".ds-route-key { display: inline-flex; align-items: center; gap: 8px; color: #58685c; font: 620 .78rem/1.2 system-ui, sans-serif; } .ds-route-key i { width: 27px; height: 4px; background: repeating-linear-gradient(90deg, #287a10 0 8px, transparent 8px 12px); } .ds-route-key:focus-visible { outline: 3px solid #2269ab; outline-offset: 3px; }" },
+    { "name": "Usage Code Panel", "kind": "card", "description": "Tabbed generated example in a dark code surface.", "html": "<section class=\"ds-code\"><nav><a class=\"ds-current\" href=\"#\">Leaflet ESM</a><a href=\"#\">React Leaflet</a></nav><pre>const route = antPath(points);</pre></section>", "css": ".ds-code { border: 1px solid #788b7a; background: #121a16; color: #e9f0e5; } .ds-code nav { border-bottom: 1px solid #4e6352; } .ds-code a { display: inline-flex; min-height: 41px; align-items: center; padding: 0 12px; color: #c2d0c3; } .ds-code a:hover, .ds-code a:focus-visible { color: #fff; } .ds-code .ds-current { color: #ccff9e; border-bottom: 1px solid #78e817; } .ds-code pre { margin: 0; padding: 19px; color: #e9f0e5; }" }
+  ],
+  "narrative": {
+    "northStar": "The Surveyor’s Route Atlas",
+    "overview": "The demo presents a route survey in progress. Its map is the field plate and the moving ant path is the measured signal. Coordinate marks, compact instrument labels, and chart rules frame the live route without competing with it.\n\nThe top navigation acts as a narrow chart index. Route settings sit beside the map on wide screens, then move below it on narrow screens; the generated usage example follows both. Light and dark themes shift the paper, ink, and grid together. Barlow Condensed gives headings a compact instrument-panel character, while system UI keeps controls and explanatory text familiar. The self-hosted Barlow Condensed files are provided with the SIL Open Font License in [docs/app/fonts/OFL.txt](docs/app/fonts/OFL.txt).",
+    "keyCharacteristics": ["Map-led route inspection", "Outlined field plates and instrument panels", "Logo green for route signal and active states", "Compact coordinate and chart labeling"],
+    "rules": [{ "name": "The Route Signal Rule", "body": "Reserve bright green for the route, active indicators, and key interaction feedback; keep large surfaces in paper and field tones.", "section": "colors" }],
+    "dos": ["Do keep the map and animated route as the first and largest proof of the product.", "Do use the light and dark token pairs together so field, paper, ink, rules, map grid, and route remain legible.", "Do preserve the visible 3px focus outline and reduced-motion handling.", "Do use Barlow Condensed for headings and system UI for body/control text."],
+    "donts": ["Don't place generic hero content ahead of the route survey.", "Don't replace outlined chart panels with nested rounded cards or heavy shadows.", "Don't use the bright brand green as a large background surface."]
+  }
+}

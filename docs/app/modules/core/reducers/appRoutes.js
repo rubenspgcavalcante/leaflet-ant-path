@@ -6,4 +6,4 @@ export default (state = [], { type, payload }) => {
       return [...payload];
   }
   return state;
-}
+};

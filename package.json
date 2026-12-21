@@ -2,9 +2,13 @@
   "name": "leaflet-ant-path-monorepo",
   "private": true,
   "packageManager": "yarn@1.22.22",
-  "workspaces": ["packages/*", "docs"],
+  "workspaces": [
+    "packages/*",
+    "docs"
+  ],
   "resolutions": {
-    "websocket-driver": "^0.8.3",
+    "sockjs/websocket-driver": "0.8.3",
+    "websocket-driver": "0.8.3",
     "uuid": "^11.1.1"
   },
   "scripts": {

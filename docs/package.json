@@ -11,6 +11,7 @@
     "dev": "vite --host 0.0.0.0",
     "build": "yarn workspace leaflet-ant-path build && yarn workspace react-leaflet-ant-path build && yarn build:site",
     "build:site": "vite build && node scripts/publish-build.js",
+    "format": "prettier --write .",
     "preview": "vite preview --host 0.0.0.0"
   },
   "dependencies": {
@@ -20,10 +21,11 @@
     "leaflet-ant-path": "^2.2.0",
     "lodash": "^4.17.21",
     "polyline-encoded": "^0.0.8",
+    "prettier": "^3.10.3",
     "prop-types": "^15.8.1",
     "rc-slider": "^11.1.9",
     "react": "^19.3.1",
-    "react-color": "^2.19.3",
+    "react-colorful": "^5.9.0",
     "react-dom": "^19.3.1",
     "react-leaflet": "6.0.0-beta.1",
     "react-leaflet-ant-path": "^2.0.0",

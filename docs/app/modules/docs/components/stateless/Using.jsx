@@ -14,25 +14,17 @@ const table = {
       <span>
         <b>this</b> instance
       </span>,
-      "Revert the animation"
+      "Revert the animation",
     ],
-    [
-      "map(callback)",
-      "new AntPath or extended class",
-      "Iterates over the latlngs"
-    ]
-  ]
+    ["map(callback)", "new AntPath or extended class", "Iterates over the latlngs"],
+  ],
 };
 
 export default ({ title, id }) => (
   <DocSection id={id} title={title}>
     <p>
-      The Ant Path layer, both constructor and factory, can receive the same
-      options of a common{" "}
-      <a
-        href="http://leafletjs.com/reference-1.2.0.html#polyline"
-        target="blank"
-      >
+      The Ant Path layer, both constructor and factory, can receive the same options of a common{" "}
+      <a href="http://leafletjs.com/reference-1.2.0.html#polyline" target="blank">
         Polyline{" "}
         <span className="icon is-small">
           <i className="fa fa-external-link" />
@@ -46,17 +38,16 @@ export default ({ title, id }) => (
     <p>
       <b>Supported Vectors</b>
     </p>
-    <p>With the <b>option.use</b>, you can use different built-in Leaflet 2 vector classes on AntPath:</p>
+    <p>
+      With the <b>option.use</b>, you can use different built-in Leaflet 2 vector classes on
+      AntPath:
+    </p>
     <ul>
       {[
-        [
-          "https://leafletjs.com/reference-2.0.0-beta.5.html#polyline",
-          "Polyline",
-          " *default"
-        ],
+        ["https://leafletjs.com/reference-2.0.0-beta.5.html#polyline", "Polyline", " *default"],
         ["https://leafletjs.com/reference-2.0.0-beta.5.html#polygon", "Polygon"],
         ["https://leafletjs.com/reference-2.0.0-beta.5.html#rectangle", "Rectangle"],
-        ["https://leafletjs.com/reference-2.0.0-beta.5.html#circle", "Circle"]
+        ["https://leafletjs.com/reference-2.0.0-beta.5.html#circle", "Circle"],
       ].map(([link, title, info], idx) => (
         <li key={idx}>
           <a href={link} target="blank" rel="nofollow">
