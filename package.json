@@ -8,7 +8,8 @@
   ],
   "resolutions": {
     "sockjs/websocket-driver": "0.8.3",
-    "websocket-driver": "0.8.3"
+    "websocket-driver": "0.8.3",
+    "uuid": "^11.1.1"
   },
   "scripts": {
     "build": "yarn workspace leaflet-ant-path build && yarn workspace react-leaflet-ant-path build && yarn workspace leaflet-ant-path-showcase build:site",
